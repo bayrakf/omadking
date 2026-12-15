@@ -1,5 +1,6 @@
 import { Icon } from '@/components/icons';
 import { useLang } from '@/components/lang';
+import { ProportionBar } from '@/components/Timetable';
 import {
   Bar,
   Button,
@@ -82,12 +83,10 @@ import {
 import { useFocusEffect, useRouter } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { Platform, StyleSheet, TextInput, TouchableOpacity, View } from 'react-native';
-import Svg, { Circle, Defs, LinearGradient, Path, Stop } from 'react-native-svg';
+import Svg, { Circle, Line, Path } from 'react-native-svg';
 
 /**
- * A trend line, not bars. Bodyweight is a noisy continuous signal, and a line
- * with a soft gradient band is the honest way to show that the day-to-day scatter is not
- * the thing you should react to.
+ * Clean railway elevation trace: razor horizontal reference lines, zero pastel gradient washes.
  */
 function TrendChart({ entries, height = 132 }: { entries: WeightEntry[]; height?: number }) {
   const c = useTheme();
@@ -109,7 +108,6 @@ function TrendChart({ entries, height = 132 }: { entries: WeightEntry[]; height?
     y: height - pad - ((p.weight_kg - min) / span) * (height - pad * 2),
   }));
 
-  // Smooth with a simple midpoint curve — avoids the jagged look of raw joins.
   const line = xy.reduce((d, p, i, arr) => {
     if (i === 0) return `M ${p.x} ${p.y}`;
     const prev = arr[i - 1];
@@ -117,24 +115,47 @@ function TrendChart({ entries, height = 132 }: { entries: WeightEntry[]; height?
     return `${d} Q ${prev.x} ${prev.y} ${mx} ${(prev.y + p.y) / 2} T ${p.x} ${p.y}`;
   }, '');
 
-  const area = `${line} L ${xy[xy.length - 1].x} ${height} L ${xy[0].x} ${height} Z`;
   const last = xy[xy.length - 1];
+  const gridY = [pad, height / 2, height - pad];
+  const firstDate = points[0]?.date ? points[0].date.slice(5) : '';
+  const lastDate = points[points.length - 1]?.date ? points[points.length - 1].date.slice(5) : '';
 
   return (
     <View onLayout={(e) => setWidth(e.nativeEvent.layout.width)}>
+      <View style={s.chartMetaRow}>
+        <Txt variant="clock" color={c.textFaint} style={{ fontSize: 11 }}>
+          {max.toFixed(1)} kg
+        </Txt>
+        <Txt variant="clock" color={c.textFaint} style={{ fontSize: 11 }}>
+          {min.toFixed(1)} kg
+        </Txt>
+      </View>
       <Svg width={width} height={height}>
-        <Defs>
-          <LinearGradient id="weightGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-            <Stop offset="0%" stopColor={c.body} stopOpacity={0.35} />
-            <Stop offset="100%" stopColor={c.body} stopOpacity={0.00} />
-          </LinearGradient>
-        </Defs>
-        <Path d={area} fill="url(#weightGrad)" />
-        <Path d={line} stroke={c.body} strokeWidth={2.8} fill="none" strokeLinecap="round" />
-        <Circle cx={last.x} cy={last.y} r={7} fill={c.bodyWash} />
-        <Circle cx={last.x} cy={last.y} r={4.5} fill={c.surface} />
-        <Circle cx={last.x} cy={last.y} r={3} fill={c.body} />
+        {gridY.map((gy, idx) => (
+          <Line
+            key={idx}
+            x1={pad}
+            y1={gy}
+            x2={width - pad}
+            y2={gy}
+            stroke={c.line}
+            strokeWidth={1}
+            strokeDasharray={idx === 1 ? '3 3' : undefined}
+          />
+        ))}
+        <Path d={line} stroke={c.accent} strokeWidth={2.5} fill="none" strokeLinecap="round" />
+        <Circle cx={last.x} cy={last.y} r={6} fill={c.accentWash} />
+        <Circle cx={last.x} cy={last.y} r={4} fill={c.surface} />
+        <Circle cx={last.x} cy={last.y} r={2.5} fill={c.ember} />
       </Svg>
+      <View style={s.chartMetaRow}>
+        <Txt variant="clock" color={c.textFaint} style={{ fontSize: 11 }}>
+          {firstDate}
+        </Txt>
+        <Txt variant="clock" color={c.textFaint} style={{ fontSize: 11 }}>
+          {lastDate}
+        </Txt>
+      </View>
     </View>
   );
 }
@@ -378,22 +399,20 @@ export default function ProgressScreen() {
         />
       </Enter>
 
-      {/* QUICK DAILY WEIGH-IN */}
+      {/* QUICK DAILY WEIGH-IN & CONSISTENCY */}
       <Enter index={1}>
         <Card style={[s.weighCard, { backgroundColor: c.heroFill, borderColor: c.lineStrong }]}>
           <View style={s.split}>
             <View style={{ flexDirection: 'row', alignItems: 'center' }}>
               <Icon name="scale" size={14} color={c.body} />
-              <Eyebrow color={c.body} style={{ marginLeft: 6 }}>
+              <Txt variant="subheading" color={c.text} style={{ marginLeft: 6 }}>
                 {lang === 'de' ? 'Tägliches Wiegen' : 'Daily weigh-in'}
-              </Eyebrow>
+              </Txt>
             </View>
             {entries.length > 0 && (
-              <View style={[s.latestPill, { backgroundColor: c.surfaceElevated, borderColor: c.line }]}>
-                <Txt variant="small" color={c.textDim}>
-                  {lang === 'de' ? 'Zuletzt: ' : 'Latest: '}{entries[0].weight_kg.toFixed(1)} kg
-                </Txt>
-              </View>
+              <Txt variant="clock" color={c.textDim} style={{ fontSize: 12 }}>
+                {lang === 'de' ? 'Zuletzt: ' : 'Latest: '}{entries[0].weight_kg.toFixed(1)} kg
+              </Txt>
             )}
           </View>
           <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: Space.sm }}>
@@ -435,67 +454,56 @@ export default function ProgressScreen() {
               </Txt>
             </View>
           )}
+
+          {steady && steady.days > 0 && (
+            <View style={{ marginTop: Space.md, paddingTop: Space.md, borderTopWidth: 1, borderTopColor: c.line }}>
+              <View style={s.split}>
+                <Txt variant="small" color={c.textDim} style={{ fontWeight: '600' }}>
+                  {lang === 'de' ? 'Konsistenz' : 'Consistency'} ·{' '}
+                  <Txt variant="clock" color={c.text}>{steady.hit}/{steady.days}</Txt>
+                </Txt>
+                {steady.streak > 0 && (
+                  <Txt variant="data" color={c.textFaint}>
+                    {lang === 'de' ? `${steady.streak} in Folge` : `${steady.streak} in a row`}
+                  </Txt>
+                )}
+              </View>
+              <Txt variant="small" color={c.textFaint} style={{ marginTop: 2, marginBottom: Space.xs }}>
+                {lang === 'de'
+                  ? `${steady.hit} von den letzten ${steady.days} Tagen im Ziel`
+                  : `${steady.hit} of the last ${steady.days} days on target`}
+              </Txt>
+              <Bar pct={(steady.hit / steady.days) * 100} color={c.body} />
+              {protein && (
+                <Txt variant="small" color={c.textDim} style={{ marginTop: Space.xs }}>{protein.note}</Txt>
+              )}
+            </View>
+          )}
         </Card>
       </Enter>
 
-      {/* The only card on this screen that tells anyone to do anything. The
-          rest are read-outs; several true statements at once is noise, and
-          noise is what stops being read. */}
       {decision && (
         <Enter index={2}>
           <Card style={{ marginBottom: Space.base }} tone={decision.headline === 'Carry on' ? undefined : 'body'}>
-            {/* Icon + eyebrow on one line: the instruction opens with a mark,
-                not a wall of prose. */}
-            <View style={s.split}>
-              <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-                <Icon
-                  name={decision.headline === 'Carry on' ? 'check' : 'alert'}
-                  size={14}
-                  color={decision.headline === 'Carry on' ? c.positive : c.body}
-                />
-                <Eyebrow color={decision.headline === 'Carry on' ? c.textDim : c.body} style={{ marginLeft: 6 }}>
-                  {lang === 'de' ? 'Diese Woche' : 'This week'}
-                </Eyebrow>
-              </View>
+            <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+              <Icon
+                name={decision.headline === 'Carry on' ? 'check' : 'alert'}
+                size={15}
+                color={decision.headline === 'Carry on' ? c.positive : c.body}
+              />
+              <Txt variant="subheading" color={c.text} style={{ marginLeft: 6 }}>
+                {decision.headline}
+              </Txt>
             </View>
-            <Txt variant="subheading" style={{ marginTop: Space.sm }}>{decision.headline}</Txt>
-            <Txt variant="body" style={{ marginTop: Space.sm }}>
+            <Txt variant="body" style={{ marginTop: Space.xs }}>
               {premium || !decision.premiumOnly
                 ? decision.action
                 : 'Premium works the change out from your own numbers.'}
             </Txt>
-            <Txt variant="small" color={c.textDim} style={{ marginTop: Space.sm }}>{decision.why}</Txt>
-          </Card>
-        </Enter>
-      )}
-
-      {/* Consistency in front, streak behind it. A streak that resets on one
-          missed day is the mechanic that makes people delete a fitness app —
-          forty days of work destroyed by one Tuesday with the flu. This number
-          survives real life. */}
-      {steady && steady.days > 0 && (
-        <Enter index={1}>
-          <Card style={{ marginBottom: Space.base }}>
-            <View style={s.split}>
-              <Eyebrow>{lang === 'de' ? 'Konsistenz' : 'Consistency'}</Eyebrow>
-              {steady.streak > 0 && (
-                <Txt variant="data" color={c.textFaint}>
-                  {lang === 'de' ? `${steady.streak} in Folge` : `${steady.streak} in a row`}
-                </Txt>
-              )}
-            </View>
-            <Txt variant="heading" style={{ marginTop: Space.md }}>
-              {steady.hit}
-              <Txt variant="small" color={c.textFaint}>
-                {lang === 'de' ? ` von den letzten ${steady.days} Tagen` : ` of the last ${steady.days} days`}
-              </Txt>
+            <Txt variant="small" color={c.textDim} style={{ marginTop: Space.xs }}>{decision.why}</Txt>
+            <Txt variant="small" color={c.textFaint} style={{ marginTop: Space.xs }}>
+              {lang === 'de' ? 'Diese Woche' : 'This week'}
             </Txt>
-            {/* Body violet, not cyan: this whole screen speaks the body
-                domain's hue; colour is reserved for good/bad deltas. */}
-            <Bar pct={(steady.hit / steady.days) * 100} color={c.body} />
-            {protein && (
-              <Txt variant="small" color={c.textDim} style={{ marginTop: Space.md }}>{protein.note}</Txt>
-            )}
           </Card>
         </Enter>
       )}
@@ -526,18 +534,17 @@ export default function ProgressScreen() {
               <Card style={[s.heroCard, { backgroundColor: c.heroFill, borderColor: c.lineStrong }]}>
                 <View style={s.split}>
                   <View style={{ flex: 1 }}>
-                    <Eyebrow color={c.body} style={{ letterSpacing: 0.8 }}>{t('card.currentWeight')}</Eyebrow>
                     <View style={s.figRow}>
-                      <Txt variant="display" color={c.onHero} style={{ fontSize: 38, fontWeight: '800', letterSpacing: -0.5 }}>
+                      <Txt variant="display" color={c.onHero} style={{ fontSize: 38, fontWeight: '800', letterSpacing: -0.5, fontVariant: ['tabular-nums'] }}>
                         {current.toFixed(1)}
                       </Txt>
                       <Txt variant="data" color={c.textFaint} style={{ marginLeft: 6, fontSize: 18, fontWeight: '600', alignSelf: 'flex-end', marginBottom: 6 }}>
                         kg
                       </Txt>
                     </View>
+                    <Txt variant="small" color={c.textDim}>{t('card.currentWeight')}</Txt>
                   </View>
                   <View style={{ alignItems: 'flex-end' }}>
-                    <Eyebrow color={c.textDim} style={{ letterSpacing: 0.8 }}>{t('card.sinceStart')}</Eyebrow>
                     <View style={[
                       s.changeBadge,
                       {
@@ -561,6 +568,7 @@ export default function ProgressScreen() {
                         {change > 0 ? '+' : ''}{change.toFixed(1)} kg
                       </Txt>
                     </View>
+                    <Txt variant="small" color={c.textFaint} style={{ marginTop: 4 }}>{t('card.sinceStart')}</Txt>
                   </View>
                 </View>
 
@@ -922,16 +930,35 @@ export default function ProgressScreen() {
                   <Eyebrow color={c.plan}>{t('card.trainingSplit')}</Eyebrow>
                   {premium ? (
                     <>
-                      <View style={[s.split, { marginTop: Space.md }]}>
+                      <View style={[s.split, { marginTop: Space.md, marginBottom: Space.sm }]}>
                         <View style={{ flex: 1 }}>
-                          <Txt variant="heading" style={{ fontSize: 20 }}>{cycle.trainingKcal} kcal</Txt>
+                          <Txt variant="heading" style={{ fontSize: 20, fontVariant: ['tabular-nums'] }}>{cycle.trainingKcal} kcal</Txt>
                           <Eyebrow style={{ marginTop: 2 }}>{cycle.trainingDays} Trainingstage</Eyebrow>
                         </View>
                         <View style={{ flex: 1 }}>
-                          <Txt variant="heading" color={c.textDim} style={{ fontSize: 20 }}>{cycle.restKcal} kcal</Txt>
+                          <Txt variant="heading" color={c.textDim} style={{ fontSize: 20, fontVariant: ['tabular-nums'] }}>{cycle.restKcal} kcal</Txt>
                           <Eyebrow style={{ marginTop: 2 }}>{cycle.restDays} Ruhetage</Eyebrow>
                         </View>
                       </View>
+                      <ProportionBar
+                        height={7}
+                        segments={[
+                          {
+                            key: 'train',
+                            label: lang === 'de' ? 'Training' : 'Train',
+                            value: cycle.trainingDays,
+                            valueText: `${cycle.trainingDays}d`,
+                            color: c.plan,
+                          },
+                          {
+                            key: 'rest',
+                            label: lang === 'de' ? 'Ruhe' : 'Rest',
+                            value: cycle.restDays,
+                            valueText: `${cycle.restDays}d`,
+                            color: c.lineStrong,
+                          },
+                        ]}
+                      />
                       <Txt variant="small" color={c.textDim} style={{ marginTop: Space.md }}>{cycle.note}</Txt>
                     </>
                   ) : (
@@ -1145,6 +1172,7 @@ const s = StyleSheet.create({
     alignItems: 'center', justifyContent: 'center', marginTop: 6,
   },
   figRow: { flexDirection: 'row', alignItems: 'baseline', marginTop: 4 },
+  chartMetaRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 4, marginVertical: 2 },
   inputs: { flexDirection: 'row', marginRight: -Space.md },
   inputCol: { flex: 1, marginRight: Space.md },
   input: { height: 48, borderRadius: Radius.md, borderWidth: 1, paddingHorizontal: Space.base, fontSize: 16 },

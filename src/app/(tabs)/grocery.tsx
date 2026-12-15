@@ -158,11 +158,11 @@ export default function GroceryScreen() {
       <Enter index={0}>
         <PageHeader
           tone="gold"
-          eyebrow={t('shop.basket', { done, total }) + (batch > 1 ? ` · ${batch} portions` : '')}
+          subtitle={t('shop.basket', { done, total }) + (batch > 1 ? ` · ${batch} portions` : '')}
           title={t('shop.title')}
         />
-        <View style={{ marginTop: -Space.md, marginBottom: Space.lg }}>
-          <Bar pct={(done / total) * 100} color={c.gold} />
+        <View style={{ marginBottom: Space.lg }}>
+          <Bar pct={(done / total) * 100} color={c.gold} height={6} />
         </View>
       </Enter>
 
@@ -181,9 +181,9 @@ export default function GroceryScreen() {
           </View>
           <View style={s.actionsRow}>
             <Tap onPress={shareWhatsApp} accessibilityLabel="WhatsApp Export">
-              <View style={[s.tool, { borderColor: '#25D366', backgroundColor: 'rgba(37, 211, 102, 0.12)' }]}>
-                <Icon name="share" size={14} color="#25D366" />
-                <Txt variant="small" color="#25D366" style={{ marginLeft: 4, fontWeight: '700' }}>WhatsApp</Txt>
+              <View style={[s.tool, { borderColor: c.plan, backgroundColor: c.planWash }]}>
+                <Icon name="share" size={14} color={c.plan} />
+                <Txt variant="small" color={c.plan} style={{ marginLeft: 4, fontWeight: '700' }}>WhatsApp</Txt>
               </View>
             </Tap>
             <Tap onPress={shareList} accessibilityLabel="Share list">

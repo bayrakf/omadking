@@ -36,7 +36,6 @@ import {
   MaxContentWidth,
   MaxWideWidth,
   Radius,
-  Shadow,
   Space,
   TabBarClearance,
   Type,
@@ -330,11 +329,10 @@ export function Card({
   style?: StyleProp<ViewStyle>;
 }) {
   const c = useTheme();
-  const { resolved } = useThemeMode();
   const pal =
     tone === 'default'
       ? { fill: c.surface, edge: c.line }
-      : { fill: TONES[tone](c).fill, edge: washOf(TONES[tone](c).edge).replace('0.10)', '0.26)') };
+      : { fill: TONES[tone](c).fill, edge: washOf(TONES[tone](c).edge).replace('0.10)', '0.28)') };
 
   return (
     <View
@@ -343,7 +341,7 @@ export function Card({
         {
           backgroundColor: pal.fill,
           borderColor: pal.edge,
-          borderWidth: tone === 'default' && resolved === 'light' ? Hairline : 1,
+          borderWidth: 1,
         },
         style,
       ]}
@@ -486,11 +484,16 @@ export function Button({
   }
 
   const heightMap: Record<ButtonSize, { minHeight: number; px: number; fontSize: number }> = {
-    sm: { minHeight: 40, px: 14, fontSize: 14 },
+    sm: { minHeight: 44, px: 16, fontSize: 14 },
     md: { minHeight: 48, px: 18, fontSize: 15 },
     lg: { minHeight: 52, px: 22, fontSize: 16 },
   };
   const sz = heightMap[size];
+
+  const finalBg = disabled ? c.well : bg;
+  const finalFg = disabled ? c.textDim : fg;
+  const finalBorder = disabled ? c.lineStrong : border;
+  const finalBorderWidth = variant === 'outline' || disabled ? 1 : 0;
 
   return (
     <Tap
@@ -503,10 +506,10 @@ export function Button({
         {
           minHeight: sz.minHeight,
           paddingHorizontal: sz.px,
-          backgroundColor: bg,
-          borderColor: border,
-          borderWidth: variant === 'outline' ? 1 : 0,
-          opacity: isDisabled ? 0.42 : 1,
+          backgroundColor: finalBg,
+          borderColor: finalBorder,
+          borderWidth: finalBorderWidth,
+          opacity: loading && !disabled ? 0.72 : 1,
           alignSelf: fullWidth ? 'stretch' : undefined,
         },
         style,
@@ -514,11 +517,11 @@ export function Button({
     >
       {loading ? (
         <View style={{ marginRight: 8 }}>
-          <ActivityIndicator size="small" color={fg} />
+          <ActivityIndicator size="small" color={finalFg} />
         </View>
       ) : icon ? (
         <View style={{ marginRight: 8 }}>
-          <Icon name={icon} size={sz.fontSize + 2} color={fg} />
+          <Icon name={icon} size={sz.fontSize + 2} color={finalFg} />
         </View>
       ) : null}
       <RNText
@@ -527,7 +530,7 @@ export function Button({
           fontFamily: Font.bodySemi,
           fontSize: sz.fontSize,
           fontWeight: '600',
-          color: fg,
+          color: finalFg,
           textAlign: 'center',
         }}
       >
@@ -619,12 +622,11 @@ export function Stat({
   const c = useTheme();
   return (
     <View style={style}>
-      <Eyebrow color={c.textFaint}>{label}</Eyebrow>
       <View style={styles.statValueRow}>
         <RNText
           style={[
             Type.title,
-            { color: color ?? c.text, fontVariant: ['tabular-nums'], marginTop: 2 },
+            { color: color ?? c.text, fontVariant: ['tabular-nums'] },
           ]}
         >
           {value}
@@ -635,6 +637,7 @@ export function Stat({
           </RNText>
         ) : null}
       </View>
+      <RNText style={[Type.small, { color: c.textFaint, marginTop: 2 }]}>{label}</RNText>
     </View>
   );
 }
@@ -731,7 +734,7 @@ export function PageHeader({
   const metaColor = tone === 'default' ? c.textDim : TONES[tone](c).ink;
 
   return (
-    <View style={styles.header}>
+    <View style={[styles.header, { borderBottomColor: c.line }]}>
       <View style={styles.headerTopRow}>
         {back && onBack ? (
           <Tap
@@ -785,7 +788,7 @@ export function SegmentedControl<T extends string>({
   const handleSelect = onSelect ?? onChange;
 
   return (
-    <View style={[styles.segTrack, { backgroundColor: c.well }, style]}>
+    <View style={[styles.segTrack, { backgroundColor: c.well, borderColor: c.line }, style]}>
       {values.map((item) => {
         const active = item.id === current;
         return (
@@ -799,7 +802,8 @@ export function SegmentedControl<T extends string>({
               active
                 ? {
                     backgroundColor: resolved === 'light' ? c.surface : c.surfaceElevated,
-                    ...(resolved === 'light' ? Shadow.card : {}),
+                    borderColor: c.lineStrong,
+                    borderWidth: 1,
                   }
                 : null,
             ]}
@@ -984,9 +988,9 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     borderRadius: Radius.sm,
     borderWidth: 1,
-    paddingHorizontal: 12,
-    paddingVertical: 9,
-    minHeight: 38,
+    paddingHorizontal: 14,
+    paddingVertical: 10,
+    minHeight: 44,
   },
   statValueRow: { flexDirection: 'row', alignItems: 'flex-end' },
   barTrack: { borderRadius: Radius.xs, overflow: 'hidden', width: '100%' },
@@ -999,13 +1003,13 @@ const styles = StyleSheet.create({
   },
   pairedCol: { alignItems: 'center', flex: 1 },
   pairedBarsRow: { flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'center' },
-  header: { marginBottom: Space.base },
+  header: { marginBottom: Space.base, paddingBottom: Space.md, borderBottomWidth: Hairline },
   headerTopRow: { flexDirection: 'row', alignItems: 'center' },
   backBtn: {
-    width: 40,
-    height: 40,
-    borderRadius: Radius.sm,
-    borderWidth: Hairline,
+    width: 44,
+    height: 44,
+    borderRadius: Radius.md,
+    borderWidth: 1,
     alignItems: 'center',
     justifyContent: 'center',
     marginRight: Space.md,
@@ -1014,6 +1018,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     borderRadius: Radius.md,
+    borderWidth: Hairline,
     padding: 3,
     marginBottom: Space.base,
   },
@@ -1023,14 +1028,14 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     borderRadius: Radius.sm,
-    minHeight: 34,
+    minHeight: 44,
     paddingHorizontal: 6,
   },
   navRow: {
     flexDirection: 'row',
     alignItems: 'center',
     borderRadius: Radius.md,
-    borderWidth: Hairline,
+    borderWidth: 1,
     paddingHorizontal: Space.base,
     paddingVertical: 13,
     minHeight: 52,

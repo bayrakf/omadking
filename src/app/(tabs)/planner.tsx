@@ -2,6 +2,7 @@ import { Icon, type IconName } from '@/components/icons';
 import { useLang } from '@/components/lang';
 import RecipeCard from '@/components/RecipeCard';
 import { CookingModeModal } from '@/components/CookingModeModal';
+import { DepartureBoard, ProportionBar } from '@/components/Timetable';
 import {
   Button,
   Card,
@@ -66,7 +67,6 @@ import type { WorkoutLogEntry } from '@/lib/workouts';
 import { useFocusEffect, useRouter } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { Platform, Share, StyleSheet, Switch, TouchableOpacity, View } from 'react-native';
-import Svg, { Circle, G } from 'react-native-svg';
 
 const SPORTS: { id: string; label: string; labelDe: string; icon: IconName }[] = [
   { id: 'calisthenics', label: 'Calisthenics', labelDe: 'Calisthenics', icon: 'bolt' },
@@ -91,52 +91,6 @@ const COMPLEXITY_OPTIONS: { id: MealComplexity; icon: IconName; label: string; l
   { id: 'balanced', icon: 'plate', label: 'Balanced', labelDe: 'Ausgewogen', sub: '≤30 min · meal-prep', subDe: '≤30 Min · Meal-Prep', premiumOnly: false },
   { id: 'chef', icon: 'chefHat', label: 'Chef-Level', labelDe: 'Chef-Level', sub: 'Gourmet · plating', subDe: 'Gourmet · Anrichten', premiumOnly: true },
 ];
-
-/**
- * The day's energy split as one ring with the target at its centre. A bar
- * reads like a progress meter that is always "full"; a ring reads like a
- * composition — the same widget language as the fasting dial on Today.
- */
-function MacroRing({ pPct, cPct, fPct }: { pPct: number; cPct: number; fPct: number }) {
-  const c = useTheme();
-  const size = 116;
-  const stroke = 9;
-  const r = (size - stroke) / 2;
-  const circ = 2 * Math.PI * r;
-  const gap = 5; // px of air between segments, so each macro reads on its own
-  const segs = [
-    { pct: pPct, color: c.plan },
-    { pct: cPct, color: c.hydro },
-    { pct: fPct, color: c.gold },
-  ];
-  let acc = 0;
-  return (
-    <Svg width={size} height={size}>
-      <G rotation={-90} originX={size / 2} originY={size / 2}>
-        <Circle cx={size / 2} cy={size / 2} r={r} stroke={c.well} strokeWidth={stroke} fill="none" />
-        {segs.map((seg, i) => {
-          const len = Math.max(0, (circ * seg.pct) / 100 - (i < segs.length - 1 ? gap : 0));
-          const offset = -acc;
-          acc += (circ * seg.pct) / 100;
-          return (
-            <Circle
-              key={i}
-              cx={size / 2}
-              cy={size / 2}
-              r={r}
-              stroke={seg.color}
-              strokeWidth={stroke}
-              fill="none"
-              strokeDasharray={`${len} ${circ - len}`}
-              strokeDashoffset={offset}
-              strokeLinecap="round"
-            />
-          );
-        })}
-      </G>
-    </Svg>
-  );
-}
 
 function localizeRecipeTitle(title: string, lang: 'de' | 'en'): string {
   if (lang !== 'de') return title;
@@ -346,7 +300,7 @@ export default function PlannerScreen() {
               ? 'Ruhetag'
               : 'Rest day'
             : lang === 'de'
-            ? `${SPORTS.find((sp) => sp.id === sport)?.labelDe ?? sport} · ${duration} Min · ${intensity === 'low' ? 'Leicht' : intensity === 'medium' ? 'Mittel' : 'Hoch'}`
+            ? `${SPORTS.find((sp) => sp.id === sport)?.labelDe ?? sport} · ${duration} Min · ${intensity === 'low' ? 'Leicht' : intensity === 'medium' ? 'Mittel' : intensity === 'high' ? 'Hoch' : 'Maximal'}`
             : `${sport} · ${duration} min · ${intensity}`
         }
       />
@@ -457,66 +411,84 @@ export default function PlannerScreen() {
               const proteinPerKg = profile.weight_kg ? (preview.protein_g / profile.weight_kg).toFixed(1) : null;
 
               return (
-                <Card style={{ marginTop: Space.base, padding: Space.base, borderRadius: Radius.lg }}>
-                  {/* Header: what this is, and what training added. */}
-                  <View style={s.macroHeader}>
-                    <Eyebrow color={c.textDim}>
-                      {lang === 'de' ? 'Tagesziel (OMAD)' : 'Daily target (OMAD)'}
-                    </Eyebrow>
-                  </View>
-
-                  {/* Ring left, legend right: clean separation on narrow phones */}
-                  <View style={s.macroRow}>
-                    <View style={s.ringWrap}>
-                      <MacroRing pPct={pPct} cPct={cPct} fPct={fPct} />
-                      <View style={s.ringCenter} pointerEvents="none">
-                        <Txt variant="heading" style={{ fontSize: 18, lineHeight: 20, fontWeight: '700', textAlign: 'center', fontVariant: ['tabular-nums'] }}>
-                          {totalKcal.toLocaleString(lang === 'de' ? 'de-DE' : 'en-US')}
-                          {'\n'}
-                          <Txt variant="small" color={c.textDim} style={{ fontSize: 11, lineHeight: 14, fontWeight: '500' }}>kcal</Txt>
-                        </Txt>
-                      </View>
+                <DepartureBoard
+                  style={{ marginTop: Space.base }}
+                  statusLabel={lang === 'de' ? 'Tagesziel (OMAD)' : 'Daily target (OMAD)'}
+                  statusTone={preview.burn_kcal > 0 ? 'accent' : 'plan'}
+                  rightSlot={
+                    measured !== undefined ? (
+                      <Txt variant="data" color={c.plan} style={{ fontSize: 12 }}>
+                        {lang === 'de' ? 'Gemessen' : 'Measured'}
+                      </Txt>
+                    ) : undefined
+                  }
+                >
+                  <View style={s.macroSplitTop}>
+                    <View style={s.macroKcalCol}>
+                      <Txt variant="hero" color={c.onRail} style={{ fontSize: 34, lineHeight: 38 }}>
+                        {totalKcal.toLocaleString(lang === 'de' ? 'de-DE' : 'en-US')}
+                      </Txt>
+                      <Txt variant="small" color={c.onRailDim} style={{ marginTop: 2 }}>
+                        kcal{proteinPerKg ? ` · ${proteinPerKg} g/kg P` : ''}
+                      </Txt>
                     </View>
 
-                    <View style={{ flex: 1, marginLeft: Space.md }}>
+                    <View style={[s.macroColsWrap, { borderLeftColor: c.railLine }]}>
                       {[
-                        { label: 'Protein', v: preview.protein_g, pct: pPct, color: c.plan, extra: proteinPerKg ? ` · ${proteinPerKg} g/kg` : '' },
-                        { label: t('macro.carbs'), v: preview.carbs_g, pct: cPct, color: c.hydro, extra: '' },
-                        { label: t('macro.fat'), v: preview.fat_g, pct: fPct, color: c.gold, extra: '' },
+                        { label: 'Protein', v: preview.protein_g, color: c.plan },
+                        { label: t('macro.carbs'), v: preview.carbs_g, color: c.hydro },
+                        { label: t('macro.fat'), v: preview.fat_g, color: c.gold },
                       ].map((m, i) => (
-                        <View key={m.label}>
-                          {i > 0 && <View style={[s.statDivider, { backgroundColor: c.line }]} />}
-                          <View style={s.macroLine}>
-                            <View style={{ flex: 1, marginRight: Space.sm }}>
-                              <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-                                <View style={[s.macroDot, { backgroundColor: m.color }]} />
-                                <Eyebrow color={c.textDim} style={{ fontSize: 12 }}>{m.label}</Eyebrow>
-                              </View>
-                              <Txt variant="small" color={c.textFaint} style={{ marginLeft: 12, marginTop: 1, fontSize: 11 }}>
-                                {m.pct}%{m.extra}
-                              </Txt>
-                            </View>
-                            <View style={{ flexDirection: 'row', alignItems: 'baseline' }}>
-                              <Txt variant="heading" style={{ fontSize: 17, fontWeight: '700', fontVariant: ['tabular-nums'] }}>{m.v}</Txt>
-                              <Txt variant="small" color={c.textFaint} style={{ marginLeft: 2, fontSize: 12 }}>g</Txt>
-                            </View>
-                          </View>
+                        <View
+                          key={m.label}
+                          style={[
+                            s.macroCompactRow,
+                            i > 0 ? { borderTopWidth: 1, borderTopColor: c.railLine } : null,
+                          ]}
+                        >
+                          <Txt variant="small" color={c.onRailDim} style={{ flex: 1 }}>
+                            {m.label}
+                          </Txt>
+                          <Txt variant="data" color={c.onRail} style={{ fontSize: 14 }}>
+                            {m.v}g
+                          </Txt>
                         </View>
                       ))}
                     </View>
                   </View>
 
+                  <ProportionBar
+                    onDarkRail
+                    height={9}
+                    style={{ marginTop: Space.md }}
+                    segments={[
+                      { key: 'p', label: 'Protein', value: pPct, valueText: `${pPct}%`, color: c.plan },
+                      { key: 'c', label: t('macro.carbs'), value: cPct, valueText: `${cPct}%`, color: c.hydro },
+                      { key: 'f', label: t('macro.fat'), value: fPct, valueText: `${fPct}%`, color: c.gold },
+                    ]}
+                  />
+
                   {preview.burn_kcal > 0 && (
-                    <View style={{ marginTop: Space.sm, paddingTop: Space.xs, borderTopWidth: 1, borderTopColor: c.line, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
-                      <Txt variant="small" color={c.textDim}>
+                    <View
+                      style={{
+                        marginTop: Space.md,
+                        paddingTop: Space.sm,
+                        borderTopWidth: 1,
+                        borderTopColor: c.railLine,
+                        flexDirection: 'row',
+                        justifyContent: 'space-between',
+                        alignItems: 'center',
+                      }}
+                    >
+                      <Txt variant="small" color={c.onRailDim}>
                         {lang === 'de' ? 'Trainings-Bonus enthalten' : 'Includes workout bonus'}
                       </Txt>
-                      <Txt variant="data" color={c.ember} style={{ fontSize: 12 }}>
+                      <Txt variant="data" color={c.plan} style={{ fontSize: 13 }}>
                         +{preview.burn_kcal} kcal
                       </Txt>
                     </View>
                   )}
-                </Card>
+                </DepartureBoard>
               );
             })()}
           </Enter>
@@ -783,20 +755,20 @@ export default function PlannerScreen() {
               <Card style={{ marginTop: Space.base }}>
                 <View style={s.timingRow}>
                   <View style={s.timingCell}>
-                    <Eyebrow color={c.textDim}>{lang === 'de' ? 'Essfenster' : 'Window'}</Eyebrow>
-                    <Txt variant="heading" style={{ marginTop: 2 }}>
+                    <Txt variant="small" color={c.textFaint}>{lang === 'de' ? 'ESSFENSTER' : 'WINDOW'}</Txt>
+                    <Txt variant="clock" color={c.text} style={{ fontSize: 16, marginTop: 3 }}>
                       {plan.eating_window_start}–{plan.eating_window_end}
                     </Txt>
                   </View>
                   {plan.pre_training_snack_time && (
                     <View style={s.timingCell}>
-                      <Eyebrow color={c.textDim}>{lang === 'de' ? 'Pre-Snack' : 'Pre-snack'}</Eyebrow>
-                      <Txt variant="heading" style={{ marginTop: 2 }}>{plan.pre_training_snack_time}</Txt>
+                      <Txt variant="small" color={c.textFaint}>{lang === 'de' ? 'PRE-SNACK' : 'PRE-SNACK'}</Txt>
+                      <Txt variant="clock" color={c.text} style={{ fontSize: 16, marginTop: 3 }}>{plan.pre_training_snack_time}</Txt>
                     </View>
                   )}
                   <View style={s.timingCell}>
-                    <Eyebrow color={c.textDim}>{lang === 'de' ? 'Hauptmahlzeit' : 'Main meal'}</Eyebrow>
-                    <Txt variant="heading" style={{ marginTop: 2 }}>{plan.main_meal_time}</Txt>
+                    <Txt variant="small" color={c.textFaint}>{lang === 'de' ? 'HAUPTMAHLZEIT' : 'MAIN MEAL'}</Txt>
+                    <Txt variant="clock" color={c.ember} style={{ fontSize: 16, marginTop: 3 }}>{plan.main_meal_time}</Txt>
                   </View>
                 </View>
                 {plan.ai_reasoning ? (
@@ -1159,36 +1131,31 @@ const s = StyleSheet.create({
     borderBottomLeftRadius: Radius.md,
   },
 
-  // Macro Center
-  macroHeader: {
-    flexDirection: 'row', alignItems: 'center',
-    justifyContent: 'space-between', marginBottom: Space.base,
-  },
-  calIconCircle: {
-    width: 40, height: 40, borderRadius: 20, borderWidth: 1,
-    alignItems: 'center', justifyContent: 'center',
-  },
+  // Macro Formation Board
   workoutBonusPill: {
-    paddingHorizontal: 10, paddingVertical: 5,
-    borderRadius: Radius.pill, borderWidth: 1,
+    paddingHorizontal: 8,
+    paddingVertical: 4,
+    borderRadius: Radius.sm,
+    borderWidth: 1,
   },
-  macroRow: {
-    flexDirection: 'row', alignItems: 'center',
+  macroSplitTop: {
+    flexDirection: 'row',
+    alignItems: 'center',
   },
-  ringWrap: {
-    width: 116, height: 116,
-    alignItems: 'center', justifyContent: 'center',
+  macroKcalCol: {
+    flex: 1,
+    paddingRight: Space.md,
   },
-  ringCenter: {
-    position: 'absolute', alignItems: 'center',
+  macroColsWrap: {
+    flex: 1,
+    borderLeftWidth: 1,
+    paddingLeft: Space.md,
   },
-  macroLine: {
-    flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between',
-    paddingVertical: Space.sm,
-  },
-  statDivider: { height: 1 },
-  macroDot: {
-    width: 7, height: 7, borderRadius: 4, marginRight: 5,
+  macroCompactRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    paddingVertical: 5,
   },
 
   generateRow: { flexDirection: 'row', alignItems: 'center' },

@@ -17,7 +17,7 @@ import { View, StyleSheet } from 'react-native';
 import { useRouter, useFocusEffect } from 'expo-router';
 import { Space, Radius } from '@/constants/theme';
 import {
-  Screen, Columns, Card, Txt, Eyebrow, Enter, Tap, NavRow, PageHeader, useTheme, SegmentedControl,
+  Screen, Columns, Card, Txt, Enter, Tap, NavRow, PageHeader, useTheme, SegmentedControl,
 } from '@/components/ui';
 import { useLang } from '@/components/lang';
 import { useOverrideTheme } from '@/components/ThemeProvider';
@@ -110,7 +110,7 @@ export default function ProfileScreen() {
       {/* Körper & Fasten-Ziele + Einstellungen im Desktop 2-Spalten-Raster */}
       <Columns>
       <Enter index={2} style={{ marginTop: Space.xl }}>
-        <Eyebrow style={{ marginBottom: Space.md }}>{t('you.groupBody')}</Eyebrow>
+        <Txt variant="subheading" color={c.textDim} style={{ marginBottom: Space.md }}>{t('you.groupBody')}</Txt>
         <NavRow
           icon="user"
           tone="body"
@@ -147,7 +147,7 @@ export default function ProfileScreen() {
       <View>
       {/* Erinnerungen */}
       <Enter index={3} style={{ marginTop: Space.xl }}>
-        <Eyebrow style={{ marginBottom: Space.md }}>{t('you.groupNotifications')}</Eyebrow>
+        <Txt variant="subheading" color={c.textDim} style={{ marginBottom: Space.md }}>{t('you.groupNotifications')}</Txt>
         <NavRow
           icon="bell"
           title={t('you.reminders')}
@@ -170,7 +170,7 @@ export default function ProfileScreen() {
 
       {/* Daten & Cloud */}
       <Enter index={4} style={{ marginTop: Space.xl }}>
-        <Eyebrow style={{ marginBottom: Space.md }}>{t('you.groupData')}</Eyebrow>
+        <Txt variant="subheading" color={c.textDim} style={{ marginBottom: Space.md }}>{t('you.groupData')}</Txt>
         <NavRow
           icon="flame"
           title={t('health.title')}
@@ -206,9 +206,9 @@ export default function ProfileScreen() {
 
         {/* Theme mode selection */}
         <View style={{ marginTop: Space.md }}>
-          <Eyebrow color={c.textDim} style={{ marginBottom: Space.xs, marginLeft: 2 }}>
+          <Txt variant="small" color={c.textDim} style={{ marginBottom: Space.xs, marginLeft: 2, fontWeight: '600' }}>
             {lang === 'de' ? 'Erscheinungsbild' : 'Theme'}
-          </Eyebrow>
+          </Txt>
           <SegmentedControl
             values={[
               { id: 'system', label: lang === 'de' ? 'System' : 'System' },
@@ -224,7 +224,7 @@ export default function ProfileScreen() {
 
       {/* Über die App & Rechtliches */}
       <Enter index={5} style={{ marginTop: Space.xl }}>
-        <Eyebrow style={{ marginBottom: Space.md }}>{t('you.groupAbout')}</Eyebrow>
+        <Txt variant="subheading" color={c.textDim} style={{ marginBottom: Space.md }}>{t('you.groupAbout')}</Txt>
         <Card>
           <Tap onPress={() => router.push('/about')} accessibilityLabel="About OMAD">
             <View style={s.row}>

@@ -15,7 +15,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Icon, type IconName } from '@/components/icons';
 import { useLang } from '@/components/lang';
 import { Tap, Txt, useTheme } from '@/components/ui';
-import { Hairline, MaxWideWidth, Space } from '@/constants/theme';
+import { MaxWideWidth } from '@/constants/theme';
 import { haptic } from '@/lib/haptic';
 
 type TabRouteName = 'index' | 'planner' | 'progress' | 'grocery' | 'profile';
@@ -83,17 +83,23 @@ function NativeTabBar({ state, navigation }: { state: any; navigation: any }) {
               }}
               style={s.tabItem}
             >
+              <View
+                style={[
+                  s.activeIndicator,
+                  { backgroundColor: focused ? c.accent : 'transparent' },
+                ]}
+              />
               <Icon
                 name={item.icon}
-                size={21}
-                color={focused ? c.accent : c.textFaint}
-                strokeWidth={focused ? 2.1 : 1.65}
+                size={20}
+                color={focused ? c.text : c.textFaint}
+                strokeWidth={focused ? 2.15 : 1.65}
               />
               <Txt
                 variant="small"
                 numberOfLines={1}
-                color={focused ? c.accent : c.textFaint}
-                style={[s.tabLabel, { fontWeight: focused ? '600' : '500' }]}
+                color={focused ? c.text : c.textFaint}
+                style={[s.tabLabel, { fontWeight: focused ? '700' : '500' }]}
               >
                 {label}
               </Txt>
@@ -139,10 +145,10 @@ export default function TabsLayout() {
 }
 
 const s = StyleSheet.create({
-  root: { flex: 1 },
+  root: Platform.OS === 'web' ? ({ height: '100dvh', minHeight: '100dvh' } as any) : { flex: 1 },
   barOuter: {
-    borderTopWidth: Hairline,
-    paddingTop: Space.xs + 2,
+    borderTopWidth: 1,
+    paddingTop: 0,
   },
   barInner: {
     width: '100%',
@@ -150,17 +156,26 @@ const s = StyleSheet.create({
     alignSelf: 'center',
     flexDirection: 'row',
     alignItems: 'center',
-    height: 48,
+    height: 52,
   },
   tabItem: {
     flex: 1,
     height: '100%',
     alignItems: 'center',
     justifyContent: 'center',
+    paddingTop: 4,
+  },
+  activeIndicator: {
+    position: 'absolute',
+    top: 0,
+    left: 14,
+    right: 14,
+    height: 2,
   },
   tabLabel: {
     fontSize: 10.5,
     lineHeight: 13,
     marginTop: 3,
+    letterSpacing: 0.15,
   },
 });

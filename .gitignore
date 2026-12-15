@@ -56,3 +56,9 @@ graphify-out/cost.json
 # Holds the absolute scan root of whoever built it — a home directory, not a fact
 # about this project.
 graphify-out/.graphify_root
+
+# Impeccable working state, comps, and review captures
+.impeccable/build/
+.impeccable/mocks/
+.impeccable/review/
+.impeccable/tmp/

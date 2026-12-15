@@ -1,0 +1,747 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-15T10:27:05Z",
+  "title": "Design System: OMADCoach",
+  "extensions": {
+    "colorMeta": {
+      "station-paper": {
+        "role": "neutral",
+        "displayName": "Station Paper",
+        "canonical": "#F7F6EC",
+        "description": "Daylight Bahnsteig warm schedule stock root canvas.",
+        "tonalRamp": [
+          "oklch(16% 0.008 98)",
+          "oklch(28% 0.010 98)",
+          "oklch(42% 0.012 98)",
+          "oklch(56% 0.014 98)",
+          "oklch(70% 0.014 98)",
+          "oklch(82% 0.014 98)",
+          "oklch(92% 0.014 98)",
+          "oklch(97% 0.012 98)"
+        ]
+      },
+      "platform-card": {
+        "role": "neutral",
+        "displayName": "Platform Card",
+        "canonical": "#FFFFFF",
+        "description": "Daylight card surface, docked tab bar, and light-mode button foreground.",
+        "tonalRamp": [
+          "oklch(15% 0 0)",
+          "oklch(28% 0 0)",
+          "oklch(42% 0 0)",
+          "oklch(56% 0 0)",
+          "oklch(70% 0 0)",
+          "oklch(84% 0 0)",
+          "oklch(94% 0 0)",
+          "oklch(100% 0 0)"
+        ]
+      },
+      "timetable-elevated": {
+        "role": "neutral",
+        "displayName": "Timetable Elevated",
+        "canonical": "#ECEAE2",
+        "description": "Daylight secondary buttons and unselected chip fills.",
+        "tonalRamp": [
+          "oklch(16% 0.006 90)",
+          "oklch(28% 0.008 90)",
+          "oklch(42% 0.010 90)",
+          "oklch(56% 0.010 90)",
+          "oklch(70% 0.010 90)",
+          "oklch(82% 0.010 90)",
+          "oklch(93% 0.010 90)",
+          "oklch(97% 0.006 90)"
+        ]
+      },
+      "track-well": {
+        "role": "neutral",
+        "displayName": "Track Well",
+        "canonical": "#E6E3DA",
+        "description": "Daylight progress tracks, input fields, and segmented tracks.",
+        "tonalRamp": [
+          "oklch(16% 0.008 88)",
+          "oklch(28% 0.010 88)",
+          "oklch(42% 0.011 88)",
+          "oklch(56% 0.012 88)",
+          "oklch(70% 0.012 88)",
+          "oklch(82% 0.012 88)",
+          "oklch(91% 0.011 88)",
+          "oklch(96% 0.007 88)"
+        ]
+      },
+      "midnight-rail": {
+        "role": "neutral",
+        "displayName": "Midnight Rail",
+        "canonical": "#14191F",
+        "description": "Daylight committed departure board header and landing masthead.",
+        "tonalRamp": [
+          "oklch(14% 0.014 250)",
+          "oklch(22% 0.016 250)",
+          "oklch(34% 0.016 250)",
+          "oklch(48% 0.016 250)",
+          "oklch(62% 0.014 250)",
+          "oklch(76% 0.010 250)",
+          "oklch(88% 0.006 250)",
+          "oklch(95% 0.004 250)"
+        ]
+      },
+      "ink-primary": {
+        "role": "neutral",
+        "displayName": "Ink Primary",
+        "canonical": "#141619",
+        "description": "Daylight primary text and strong timetable ink.",
+        "tonalRamp": [
+          "oklch(15% 0.006 250)",
+          "oklch(26% 0.008 250)",
+          "oklch(38% 0.008 250)",
+          "oklch(52% 0.008 250)",
+          "oklch(66% 0.006 250)",
+          "oklch(78% 0.005 250)",
+          "oklch(89% 0.004 250)",
+          "oklch(96% 0.002 250)"
+        ]
+      },
+      "ink-secondary": {
+        "role": "neutral",
+        "displayName": "Ink Secondary",
+        "canonical": "#434850",
+        "description": "Daylight secondary prose and subtitle ink.",
+        "tonalRamp": [
+          "oklch(16% 0.012 255)",
+          "oklch(28% 0.014 255)",
+          "oklch(40% 0.015 255)",
+          "oklch(52% 0.015 255)",
+          "oklch(64% 0.012 255)",
+          "oklch(77% 0.009 255)",
+          "oklch(88% 0.005 255)",
+          "oklch(95% 0.003 255)"
+        ]
+      },
+      "ink-muted": {
+        "role": "neutral",
+        "displayName": "Ink Muted",
+        "canonical": "#5E646E",
+        "description": "Daylight muted timestamps, axis ticks, and inactive tab icons.",
+        "tonalRamp": [
+          "oklch(16% 0.012 255)",
+          "oklch(28% 0.014 255)",
+          "oklch(42% 0.016 255)",
+          "oklch(52% 0.016 255)",
+          "oklch(64% 0.013 255)",
+          "oklch(77% 0.009 255)",
+          "oklch(88% 0.006 255)",
+          "oklch(95% 0.003 255)"
+        ]
+      },
+      "day-rail-ink-dim": {
+        "role": "neutral",
+        "displayName": "Day Rail Ink Dim",
+        "canonical": "#DCE0D8",
+        "description": "Secondary text inside daylight Midnight Rail header.",
+        "tonalRamp": [
+          "oklch(16% 0.008 118)",
+          "oklch(28% 0.010 118)",
+          "oklch(42% 0.012 118)",
+          "oklch(56% 0.012 118)",
+          "oklch(70% 0.012 118)",
+          "oklch(82% 0.012 118)",
+          "oklch(90% 0.011 118)",
+          "oklch(96% 0.006 118)"
+        ]
+      },
+      "tunnel-slate": {
+        "role": "neutral",
+        "displayName": "Tunnel Slate",
+        "canonical": "#080B10",
+        "description": "Night Express root canvas.",
+        "tonalRamp": [
+          "oklch(14% 0.014 255)",
+          "oklch(24% 0.016 255)",
+          "oklch(36% 0.016 255)",
+          "oklch(50% 0.015 255)",
+          "oklch(64% 0.012 255)",
+          "oklch(78% 0.009 255)",
+          "oklch(89% 0.005 255)",
+          "oklch(96% 0.003 255)"
+        ]
+      },
+      "night-platform": {
+        "role": "neutral",
+        "displayName": "Night Platform",
+        "canonical": "#161E29",
+        "description": "Night Express card surface and docked tab bar.",
+        "tonalRamp": [
+          "oklch(16% 0.022 255)",
+          "oklch(23% 0.024 255)",
+          "oklch(35% 0.024 255)",
+          "oklch(49% 0.022 255)",
+          "oklch(63% 0.018 255)",
+          "oklch(77% 0.012 255)",
+          "oklch(89% 0.007 255)",
+          "oklch(96% 0.003 255)"
+        ]
+      },
+      "night-elevated": {
+        "role": "neutral",
+        "displayName": "Night Elevated",
+        "canonical": "#222D3D",
+        "description": "Night Express secondary buttons and active segmented controls.",
+        "tonalRamp": [
+          "oklch(16% 0.025 255)",
+          "oklch(29% 0.028 255)",
+          "oklch(41% 0.028 255)",
+          "oklch(54% 0.025 255)",
+          "oklch(67% 0.020 255)",
+          "oklch(79% 0.014 255)",
+          "oklch(90% 0.008 255)",
+          "oklch(96% 0.004 255)"
+        ]
+      },
+      "night-well": {
+        "role": "neutral",
+        "displayName": "Night Well",
+        "canonical": "#1C2533",
+        "description": "Night Express tracks, input fields, and disabled buttons.",
+        "tonalRamp": [
+          "oklch(15% 0.024 255)",
+          "oklch(26% 0.026 255)",
+          "oklch(38% 0.026 255)",
+          "oklch(52% 0.024 255)",
+          "oklch(66% 0.018 255)",
+          "oklch(78% 0.012 255)",
+          "oklch(89% 0.007 255)",
+          "oklch(96% 0.003 255)"
+        ]
+      },
+      "night-rail": {
+        "role": "neutral",
+        "displayName": "Night Rail",
+        "canonical": "#203048",
+        "description": "Night Express committed departure board header.",
+        "tonalRamp": [
+          "oklch(16% 0.036 255)",
+          "oklch(30% 0.044 255)",
+          "oklch(42% 0.044 255)",
+          "oklch(54% 0.040 255)",
+          "oklch(67% 0.032 255)",
+          "oklch(79% 0.022 255)",
+          "oklch(90% 0.012 255)",
+          "oklch(96% 0.006 255)"
+        ]
+      },
+      "rail-chalk": {
+        "role": "neutral",
+        "displayName": "Rail Chalk",
+        "canonical": "#F4F3EE",
+        "description": "Night Express primary ink and departure rail foreground in both themes.",
+        "tonalRamp": [
+          "oklch(16% 0.006 95)",
+          "oklch(28% 0.008 95)",
+          "oklch(42% 0.009 95)",
+          "oklch(56% 0.009 95)",
+          "oklch(70% 0.009 95)",
+          "oklch(83% 0.009 95)",
+          "oklch(92% 0.009 95)",
+          "oklch(96% 0.008 95)"
+        ]
+      },
+      "night-ink-dim": {
+        "role": "neutral",
+        "displayName": "Night Ink Dim",
+        "canonical": "#B2B8C2",
+        "description": "Night Express secondary prose ink.",
+        "tonalRamp": [
+          "oklch(16% 0.012 255)",
+          "oklch(28% 0.015 255)",
+          "oklch(42% 0.016 255)",
+          "oklch(56% 0.016 255)",
+          "oklch(69% 0.016 255)",
+          "oklch(78% 0.016 255)",
+          "oklch(89% 0.010 255)",
+          "oklch(96% 0.005 255)"
+        ]
+      },
+      "night-ink-muted": {
+        "role": "neutral",
+        "displayName": "Night Ink Muted",
+        "canonical": "#99A3B2",
+        "description": "Night Express muted timestamps and inactive navigation labels.",
+        "tonalRamp": [
+          "oklch(16% 0.016 255)",
+          "oklch(28% 0.020 255)",
+          "oklch(42% 0.022 255)",
+          "oklch(56% 0.022 255)",
+          "oklch(71% 0.022 255)",
+          "oklch(81% 0.018 255)",
+          "oklch(90% 0.010 255)",
+          "oklch(96% 0.005 255)"
+        ]
+      },
+      "night-rail-ink-dim": {
+        "role": "neutral",
+        "displayName": "Night Rail Ink Dim",
+        "canonical": "#C9D3DF",
+        "description": "Night Express secondary text inside the dark departure board.",
+        "tonalRamp": [
+          "oklch(16% 0.014 250)",
+          "oklch(28% 0.018 250)",
+          "oklch(42% 0.020 250)",
+          "oklch(56% 0.020 250)",
+          "oklch(70% 0.020 250)",
+          "oklch(85% 0.018 250)",
+          "oklch(92% 0.012 250)",
+          "oklch(96% 0.006 250)"
+        ]
+      },
+      "on-cobalt-dark": {
+        "role": "neutral",
+        "displayName": "On Cobalt Dark",
+        "canonical": "#0B1016",
+        "description": "High-contrast dark ink over bright accents in Night Express mode.",
+        "tonalRamp": [
+          "oklch(16% 0.015 250)",
+          "oklch(28% 0.016 250)",
+          "oklch(40% 0.016 250)",
+          "oklch(54% 0.014 250)",
+          "oklch(68% 0.012 250)",
+          "oklch(80% 0.009 250)",
+          "oklch(90% 0.005 250)",
+          "oklch(96% 0.003 250)"
+        ]
+      },
+      "track-cobalt": {
+        "role": "primary",
+        "displayName": "Track Cobalt",
+        "canonical": "#1B5E99",
+        "description": "Daylight primary action, active tab line, fasting track, and ketosis phase.",
+        "tonalRamp": [
+          "oklch(18% 0.060 250)",
+          "oklch(30% 0.090 250)",
+          "oklch(42% 0.115 250)",
+          "oklch(48% 0.120 250)",
+          "oklch(62% 0.110 250)",
+          "oklch(75% 0.085 250)",
+          "oklch(87% 0.045 250)",
+          "oklch(95% 0.020 250)"
+        ]
+      },
+      "track-cobalt-deep": {
+        "role": "primary",
+        "displayName": "Track Cobalt Deep",
+        "canonical": "#144875",
+        "description": "Daylight active accent border and pressed emphasis.",
+        "tonalRamp": [
+          "oklch(18% 0.055 250)",
+          "oklch(28% 0.085 250)",
+          "oklch(39% 0.105 250)",
+          "oklch(50% 0.105 250)",
+          "oklch(63% 0.095 250)",
+          "oklch(76% 0.070 250)",
+          "oklch(87% 0.040 250)",
+          "oklch(95% 0.018 250)"
+        ]
+      },
+      "track-cobalt-bright": {
+        "role": "primary",
+        "displayName": "Track Cobalt Bright",
+        "canonical": "#4D9BE6",
+        "description": "Night Express primary action and web focus-visible outline.",
+        "tonalRamp": [
+          "oklch(18% 0.060 248)",
+          "oklch(30% 0.095 248)",
+          "oklch(44% 0.125 248)",
+          "oklch(56% 0.135 248)",
+          "oklch(67% 0.132 248)",
+          "oklch(78% 0.100 248)",
+          "oklch(88% 0.055 248)",
+          "oklch(95% 0.025 248)"
+        ]
+      },
+      "track-cobalt-mid": {
+        "role": "primary",
+        "displayName": "Track Cobalt Mid",
+        "canonical": "#3178B8",
+        "description": "Night Express dimmed cobalt border and accent stroke.",
+        "tonalRamp": [
+          "oklch(18% 0.055 248)",
+          "oklch(30% 0.088 248)",
+          "oklch(43% 0.112 248)",
+          "oklch(56% 0.115 248)",
+          "oklch(67% 0.105 248)",
+          "oklch(78% 0.078 248)",
+          "oklch(88% 0.044 248)",
+          "oklch(95% 0.020 248)"
+        ]
+      },
+      "signal-red": {
+        "role": "primary",
+        "displayName": "Signal Red",
+        "canonical": "#D92B1E",
+        "description": "Rationed SBB signal red for NowCutRule, open eating window, landing CTA, and fat-burn phase.",
+        "tonalRamp": [
+          "oklch(18% 0.080 28)",
+          "oklch(30% 0.130 28)",
+          "oklch(44% 0.175 28)",
+          "oklch(55% 0.205 28)",
+          "oklch(66% 0.175 28)",
+          "oklch(78% 0.120 28)",
+          "oklch(89% 0.060 28)",
+          "oklch(95% 0.025 28)"
+        ]
+      },
+      "signal-red-bright": {
+        "role": "primary",
+        "displayName": "Signal Red Bright",
+        "canonical": "#F04438",
+        "description": "Night Express rationed signal red for live cuts, open window, and errors.",
+        "tonalRamp": [
+          "oklch(18% 0.080 27)",
+          "oklch(30% 0.135 27)",
+          "oklch(45% 0.185 27)",
+          "oklch(62% 0.215 27)",
+          "oklch(70% 0.175 27)",
+          "oklch(80% 0.115 27)",
+          "oklch(89% 0.060 27)",
+          "oklch(95% 0.025 27)"
+        ]
+      },
+      "clearance-green": {
+        "role": "secondary",
+        "displayName": "Clearance Green",
+        "canonical": "#1F7A4D",
+        "description": "Daylight adherence, completed stops, logged training, and deep-fast phase.",
+        "tonalRamp": [
+          "oklch(18% 0.050 156)",
+          "oklch(30% 0.085 156)",
+          "oklch(42% 0.110 156)",
+          "oklch(51% 0.115 156)",
+          "oklch(64% 0.105 156)",
+          "oklch(76% 0.080 156)",
+          "oklch(88% 0.045 156)",
+          "oklch(95% 0.020 156)"
+        ]
+      },
+      "clearance-green-bright": {
+        "role": "secondary",
+        "displayName": "Clearance Green Bright",
+        "canonical": "#36B37E",
+        "description": "Night Express adherence, completed stops, and positive metrics.",
+        "tonalRamp": [
+          "oklch(18% 0.055 158)",
+          "oklch(30% 0.095 158)",
+          "oklch(44% 0.120 158)",
+          "oklch(58% 0.130 158)",
+          "oklch(68% 0.135 158)",
+          "oklch(79% 0.100 158)",
+          "oklch(89% 0.055 158)",
+          "oklch(95% 0.022 158)"
+        ]
+      },
+      "metabolic-amber": {
+        "role": "secondary",
+        "displayName": "Metabolic Amber",
+        "canonical": "#B4690E",
+        "description": "Daylight readiness caution and metabolic adjustment notices.",
+        "tonalRamp": [
+          "oklch(18% 0.055 68)",
+          "oklch(30% 0.090 68)",
+          "oklch(44% 0.120 68)",
+          "oklch(57% 0.135 68)",
+          "oklch(68% 0.125 68)",
+          "oklch(80% 0.095 68)",
+          "oklch(90% 0.050 68)",
+          "oklch(96% 0.020 68)"
+        ]
+      },
+      "metabolic-amber-bright": {
+        "role": "secondary",
+        "displayName": "Metabolic Amber Bright",
+        "canonical": "#E5A024",
+        "description": "Night Express readiness caution and sugar-drop fasting phase.",
+        "tonalRamp": [
+          "oklch(18% 0.055 76)",
+          "oklch(30% 0.095 76)",
+          "oklch(45% 0.125 76)",
+          "oklch(60% 0.145 76)",
+          "oklch(75% 0.155 76)",
+          "oklch(84% 0.115 76)",
+          "oklch(91% 0.060 76)",
+          "oklch(96% 0.024 76)"
+        ]
+      },
+      "hydration-cyan": {
+        "role": "secondary",
+        "displayName": "Hydration Cyan",
+        "canonical": "#0E7490",
+        "description": "Daylight hydration, electrolytes, and autophagy phase.",
+        "tonalRamp": [
+          "oklch(18% 0.050 212)",
+          "oklch(30% 0.080 212)",
+          "oklch(44% 0.100 212)",
+          "oklch(52% 0.105 212)",
+          "oklch(65% 0.095 212)",
+          "oklch(77% 0.075 212)",
+          "oklch(88% 0.040 212)",
+          "oklch(95% 0.018 212)"
+        ]
+      },
+      "hydration-cyan-bright": {
+        "role": "secondary",
+        "displayName": "Hydration Cyan Bright",
+        "canonical": "#38BDF8",
+        "description": "Night Express hydration and electrolyte progress.",
+        "tonalRamp": [
+          "oklch(18% 0.055 224)",
+          "oklch(30% 0.090 224)",
+          "oklch(44% 0.115 224)",
+          "oklch(58% 0.125 224)",
+          "oklch(76% 0.130 224)",
+          "oklch(84% 0.095 224)",
+          "oklch(91% 0.050 224)",
+          "oklch(96% 0.020 224)"
+        ]
+      },
+      "biometric-indigo": {
+        "role": "secondary",
+        "displayName": "Biometric Indigo",
+        "canonical": "#2C4D8C",
+        "description": "Daylight body-weight and biometric telemetry.",
+        "tonalRamp": [
+          "oklch(18% 0.060 262)",
+          "oklch(30% 0.095 262)",
+          "oklch(43% 0.115 262)",
+          "oklch(54% 0.115 262)",
+          "oklch(66% 0.100 262)",
+          "oklch(78% 0.075 262)",
+          "oklch(88% 0.042 262)",
+          "oklch(95% 0.018 262)"
+        ]
+      },
+      "biometric-indigo-bright": {
+        "role": "secondary",
+        "displayName": "Biometric Indigo Bright",
+        "canonical": "#7C96E8",
+        "description": "Night Express body-weight and biometric telemetry.",
+        "tonalRamp": [
+          "oklch(18% 0.060 266)",
+          "oklch(30% 0.095 266)",
+          "oklch(44% 0.120 266)",
+          "oklch(58% 0.125 266)",
+          "oklch(69% 0.125 266)",
+          "oklch(79% 0.095 266)",
+          "oklch(89% 0.050 266)",
+          "oklch(95% 0.020 266)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display / Hero",
+        "purpose": "40px tabular countdown digits on the DepartureBoard header."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "28px PageHeader screen titles."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "22px Stat values and modal titles."
+      },
+      "heading": {
+        "displayName": "Heading",
+        "purpose": "17px card section headers and empty-state titles."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "15px primary prose and list item descriptions."
+      },
+      "small": {
+        "displayName": "Small",
+        "purpose": "13px secondary cues, subtitles, and chart legends."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "12px sentence-case section labels and metadata."
+      },
+      "clock": {
+        "displayName": "Clock Mono",
+        "purpose": "13px tabular-nums timetable stop hours, axis ticks, and NowCutRule timestamps."
+      }
+    },
+    "shadows": [
+      {
+        "name": "card",
+        "value": "none",
+        "purpose": "Flat architectural 1px hairline separation for all resting cards and timetable plates."
+      },
+      {
+        "name": "lifted",
+        "value": "0 4px 16px rgba(14, 17, 21, 0.18)",
+        "purpose": "Transient floating overlays or popovers only, never resting surfaces."
+      }
+    ],
+    "motion": [
+      {
+        "name": "fast",
+        "value": "100ms",
+        "purpose": "Tactile Tap press response (scale 0.97–0.98, opacity 0.78)."
+      },
+      {
+        "name": "enter",
+        "value": "120ms",
+        "purpose": "Quick state swaps with zero entrance stagger delay."
+      },
+      {
+        "name": "base",
+        "value": "160ms",
+        "purpose": "Standard transition timing including landing NOW indicator pulse."
+      },
+      {
+        "name": "dayband-sweep",
+        "value": "720ms",
+        "purpose": "DayBand live now-stem sweep across the 24h axis (instant under reduced motion)."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "mobile-content-max",
+        "value": "500px"
+      },
+      {
+        "name": "wide-content-max",
+        "value": "680px"
+      },
+      {
+        "name": "wide",
+        "value": "960px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "DepartureBoard",
+      "kind": "custom",
+      "refersTo": "departure-board",
+      "description": "Anchored dark railway header carrying live countdown digits, window-shift control, and daily target summary.",
+      "html": "<section class=\"ds-board\" aria-label=\"Departure board\"><div class=\"ds-board-top\"><div class=\"ds-board-status\"><span class=\"ds-signal-sq\"></span><span class=\"ds-board-label\">Fasting</span></div><button class=\"ds-window-trigger\" type=\"button\"><span>18:00–20:00</span><svg viewBox=\"0 0 24 24\" width=\"12\" height=\"12\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 20h4L19 9l-4-4L4 16v4Z\"/><path d=\"M14.5 5.5 18.5 9.5\"/></svg></button></div><div class=\"ds-board-body\"><div class=\"ds-board-split\"><div class=\"ds-board-clock\"><div class=\"ds-board-digits\">01:10:00</div><div class=\"ds-board-cue\">Window opens 18:00</div></div><div class=\"ds-board-meta\"><div class=\"ds-board-kcal\">2240 kcal · 165g P</div><div class=\"ds-board-phase\">Deep ketosis</div></div></div></div></section>",
+      "css": ".ds-board { background: #14191F; color: #F4F3EE; border: 1px solid rgba(244, 243, 238, 0.16); border-radius: 6px; overflow: hidden; font-family: 'HankenGrotesk-Regular', -apple-system, BlinkMacSystemFont, sans-serif; } .ds-board-top { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; border-bottom: 1px solid rgba(244, 243, 238, 0.16); } .ds-board-status { display: flex; align-items: center; } .ds-signal-sq { width: 8px; height: 8px; border-radius: 2px; background: #1B5E99; margin-right: 8px; } .ds-board-label { font-size: 15px; font-weight: 600; letter-spacing: -0.1px; } .ds-window-trigger { display: inline-flex; align-items: center; background: rgba(244, 243, 238, 0.18); color: #F4F3EE; border: 1px solid rgba(244, 243, 238, 0.16); border-radius: 3px; padding: 4px 8px; font-family: 'JetBrainsMono-Medium', ui-monospace, monospace; font-size: 12px; font-variant-numeric: tabular-nums; cursor: pointer; transition: opacity 100ms ease, transform 100ms ease; } .ds-window-trigger svg { margin-left: 5px; color: #DCE0D8; } .ds-window-trigger:hover { opacity: 0.88; } .ds-window-trigger:focus-visible { outline: 2px solid #4D9BE6; outline-offset: 2px; } .ds-window-trigger:active { transform: scale(0.97); } .ds-board-body { padding: 16px; } .ds-board-split { display: flex; align-items: center; } .ds-board-clock { flex: 1; padding-right: 12px; } .ds-board-digits { font-family: 'Archivo-Bold', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 40px; font-weight: 700; line-height: 1.1; letter-spacing: -1.1px; font-variant-numeric: tabular-nums; } .ds-board-cue { font-size: 13px; color: #DCE0D8; margin-top: 4px; } .ds-board-meta { padding-left: 14px; border-left: 1px solid rgba(244, 243, 238, 0.16); } .ds-board-kcal { font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; } .ds-board-phase { font-size: 13px; font-weight: 600; color: #1F7A4D; margin-top: 4px; }"
+    },
+    {
+      "name": "DayBand",
+      "kind": "custom",
+      "refersTo": "day-band",
+      "description": "Full-width 34px 24-hour strip plotting eating window, completed stops, and live now stem.",
+      "html": "<div class=\"ds-dayband\" role=\"img\" aria-label=\"24 hour timeline\"><div class=\"ds-band-wrap\"><div class=\"ds-band-track\"><div class=\"ds-band-window\" style=\"left:75%;width:8.33%;\"></div><div class=\"ds-band-mark\" style=\"left:71%;background:#1F7A4D;\"></div><div class=\"ds-band-mark\" style=\"left:77%;background:#F4F3EE;\"></div></div><div class=\"ds-band-now\" style=\"left:70%;\"><span class=\"ds-now-head\"></span><span class=\"ds-now-stem\"></span></div></div><div class=\"ds-band-axis\"><span style=\"left:0%;\">00</span><span style=\"left:25%;\">06</span><span style=\"left:50%;\">12</span><span style=\"left:75%;\">18</span><span style=\"left:100%;\">24</span></div></div>",
+      "css": ".ds-dayband { background: #14191F; padding: 12px 16px; border-radius: 6px; } .ds-band-wrap { position: relative; padding-top: 7px; } .ds-band-track { position: relative; height: 34px; border-radius: 3px; background: rgba(244, 243, 238, 0.18); border: 1px solid rgba(244, 243, 238, 0.16); overflow: hidden; } .ds-band-window { position: absolute; top: 0; bottom: 0; background: #1B5E99; } .ds-band-mark { position: absolute; top: 0; bottom: 0; width: 2px; margin-left: -1px; } .ds-band-now { position: absolute; top: 0; bottom: 0; width: 10px; margin-left: -5px; display: flex; flex-direction: column; align-items: center; pointer-events: none; } .ds-now-head { width: 0; height: 0; border-left: 4px solid transparent; border-right: 4px solid transparent; border-top: 5px solid #D92B1E; } .ds-now-stem { width: 2px; flex: 1; margin-top: -1px; background: #D92B1E; } .ds-band-axis { position: relative; height: 16px; margin-top: 4px; font-family: 'JetBrainsMono-Medium', ui-monospace, monospace; font-size: 11px; font-variant-numeric: tabular-nums; color: #DCE0D8; } .ds-band-axis span { position: absolute; width: 16px; margin-left: -8px; text-align: center; }"
+    },
+    {
+      "name": "NowCutRule",
+      "kind": "custom",
+      "refersTo": "now-cut-rule",
+      "description": "2px Signal Red horizontal clock line intersecting the vertical agenda between completed and upcoming stops.",
+      "html": "<div class=\"ds-now-row\"><span class=\"ds-now-badge\">17:20</span><span class=\"ds-now-line\"></span><span class=\"ds-now-label\">NOW</span></div>",
+      "css": ".ds-now-row { display: flex; align-items: center; padding: 4px 0; } .ds-now-badge { background: #D92B1E; color: #FFFFFF; padding: 2px 6px; border-radius: 2px; margin-right: 8px; font-family: 'JetBrainsMono-Medium', ui-monospace, monospace; font-size: 11px; line-height: 1.38; font-variant-numeric: tabular-nums; } .ds-now-line { flex: 1; height: 2px; background: #D92B1E; } .ds-now-label { margin-left: 8px; color: #D92B1E; font-family: 'HankenGrotesk-SemiBold', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 11px; font-weight: 600; }"
+    },
+    {
+      "name": "ProportionBar",
+      "kind": "custom",
+      "refersTo": "proportion-bar",
+      "description": "8px segmented macro or caloric ratio bar with 1px cell dividers and tabular-nums legend.",
+      "html": "<div class=\"ds-prop-wrap\"><div class=\"ds-prop-shell\"><span class=\"ds-prop-seg\" style=\"width:36%;background:#1B5E99;\"></span><span class=\"ds-prop-seg\" style=\"width:38%;background:#1F7A4D;border-left:1px solid #FFFFFF;\"></span><span class=\"ds-prop-seg\" style=\"width:26%;background:#B4690E;border-left:1px solid #FFFFFF;\"></span></div><div class=\"ds-prop-legend\"><span class=\"ds-prop-item\"><i style=\"background:#1B5E99;\"></i><span class=\"ds-prop-k\">Protein</span><strong class=\"ds-prop-v\">165g</strong></span><span class=\"ds-prop-item\"><i style=\"background:#1F7A4D;\"></i><span class=\"ds-prop-k\">Carbs</span><strong class=\"ds-prop-v\">175g</strong></span><span class=\"ds-prop-item\"><i style=\"background:#B4690E;\"></i><span class=\"ds-prop-k\">Fat</span><strong class=\"ds-prop-v\">62g</strong></span></div></div>",
+      "css": ".ds-prop-wrap { font-family: 'HankenGrotesk-Regular', -apple-system, BlinkMacSystemFont, sans-serif; } .ds-prop-shell { display: flex; width: 100%; height: 8px; background: #E6E3DA; border: 1px solid rgba(20, 25, 31, 0.14); border-radius: 2px; overflow: hidden; } .ds-prop-seg { display: block; height: 100%; } .ds-prop-legend { display: flex; flex-wrap: wrap; align-items: center; margin-top: 8px; } .ds-prop-item { display: inline-flex; align-items: center; margin-right: 12px; margin-top: 2px; } .ds-prop-item i { display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 5px; } .ds-prop-k { font-size: 12px; color: #434850; } .ds-prop-v { font-size: 12px; font-weight: 600; color: #141619; margin-left: 4px; font-variant-numeric: tabular-nums; }"
+    },
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Default 48px Track Cobalt action button with 4px architectural corners.",
+      "html": "<button class=\"ds-btn-primary\" type=\"button\">Finish fast &amp; log meal</button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; width: 100%; min-height: 48px; padding: 12px 18px; border: 0; border-radius: 4px; background: #1B5E99; color: #FFFFFF; font-family: 'HankenGrotesk-SemiBold', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 15px; font-weight: 600; cursor: pointer; transition: background 100ms ease, opacity 100ms ease, transform 100ms ease; } .ds-btn-primary:hover { background: #144875; } .ds-btn-primary:focus-visible { outline: 2px solid #4D9BE6; outline-offset: 2px; } .ds-btn-primary:active { opacity: 0.78; transform: scale(0.97); }"
+    },
+    {
+      "name": "Ember Button",
+      "kind": "button",
+      "refersTo": "button-ember",
+      "description": "Rationed Signal Red CTA for active eating-window actions and landing conversion.",
+      "html": "<button class=\"ds-btn-ember\" type=\"button\">Get started — free</button>",
+      "css": ".ds-btn-ember { display: inline-flex; align-items: center; justify-content: center; width: 100%; min-height: 48px; padding: 12px 18px; border: 0; border-radius: 4px; background: #D92B1E; color: #FFFFFF; font-family: 'HankenGrotesk-SemiBold', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 15px; font-weight: 600; cursor: pointer; transition: opacity 100ms ease, transform 100ms ease; } .ds-btn-ember:hover { opacity: 0.92; } .ds-btn-ember:focus-visible { outline: 2px solid #4D9BE6; outline-offset: 2px; } .ds-btn-ember:active { opacity: 0.78; transform: scale(0.97); }"
+    },
+    {
+      "name": "SegmentedControl",
+      "kind": "nav",
+      "refersTo": "segmented-control",
+      "description": "Compact track-well switch with lifted 44px active segment.",
+      "html": "<div class=\"ds-seg-track\" role=\"tablist\"><button class=\"ds-seg-item is-active\" role=\"tab\" aria-selected=\"true\" type=\"button\">Today</button><button class=\"ds-seg-item\" role=\"tab\" aria-selected=\"false\" type=\"button\">Week</button><button class=\"ds-seg-item\" role=\"tab\" aria-selected=\"false\" type=\"button\">Trend</button></div>",
+      "css": ".ds-seg-track { display: flex; align-items: center; background: #E6E3DA; border: 1px solid rgba(20, 25, 31, 0.14); border-radius: 4px; padding: 3px; font-family: 'HankenGrotesk-SemiBold', -apple-system, BlinkMacSystemFont, sans-serif; } .ds-seg-item { flex: 1; min-height: 44px; padding: 0 6px; border: 1px solid transparent; border-radius: 3px; background: transparent; color: #434850; font-size: 13px; font-weight: 500; cursor: pointer; transition: opacity 100ms ease, transform 100ms ease; } .ds-seg-item.is-active { background: #FFFFFF; color: #141619; border-color: rgba(20, 25, 31, 0.28); font-weight: 600; } .ds-seg-item:focus-visible { outline: 2px solid #4D9BE6; outline-offset: 2px; } .ds-seg-item:active { opacity: 0.78; transform: scale(0.97); }"
+    },
+    {
+      "name": "Input Field",
+      "kind": "input",
+      "refersTo": "input-field",
+      "description": "46px track-well numeric/text input enforcing 16px minimum web font size and Signal Red caret.",
+      "html": "<div class=\"ds-input-row\"><input class=\"ds-input\" type=\"text\" inputmode=\"decimal\" placeholder=\"78.4\" aria-label=\"Today's weight in kilograms\" /><button class=\"ds-input-save\" type=\"button\" aria-label=\"Save weight\"><svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4.5 12.5 9.5 17.5 19.5 6.5\"/></svg></button></div>",
+      "css": ".ds-input-row { display: flex; align-items: center; } .ds-input { flex: 1; height: 46px; padding: 0 12px; margin-right: 8px; background: #E6E3DA; color: #141619; border: 1px solid rgba(20, 25, 31, 0.14); border-radius: 4px; font-family: 'HankenGrotesk-SemiBold', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 16px; font-variant-numeric: tabular-nums; caret-color: #D92B1E; } .ds-input::placeholder { color: #5E646E; } .ds-input:focus-visible { outline: 2px solid #4D9BE6; outline-offset: 2px; } .ds-input-save { display: inline-flex; align-items: center; justify-content: center; width: 46px; height: 46px; border: 0; border-radius: 4px; background: #1B5E99; color: #FFFFFF; cursor: pointer; transition: opacity 100ms ease, transform 100ms ease; } .ds-input-save:focus-visible { outline: 2px solid #4D9BE6; outline-offset: 2px; } .ds-input-save:active { opacity: 0.78; transform: scale(0.97); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "SBB Fahrplan-Taktik",
+    "overview": "OMADCoach treats fasting, evening strength training, and the single daily meal as an interlocking Swiss railway departure timetable (`Fahrtplan`) timed to the minute. Rather than decorative health rings or generic fitness dashboards, every operational surface reads like a calibrated station schedule: compact, high-contrast, deterministic, and scannable in under two seconds.\n\nThe system operates across dual-polarity chromatic shells—Daylight Bahnsteig warm schedule stock (`#F7F6EC`) and Night Express tunnel slate (`#080B10`)—both anchored by a committed dark railway departure board (`#14191F` in light mode, `#203048` in dark mode). Hairline ink dividers, condensed Archivo headings, and tabular-aligned Hanken Grotesk and JetBrains Mono readouts establish clarity without visual noise.\n\nConfirmed rejections include Apple-Health pastel concentric dials, floating SaaS bento grids, translucent capsule tab bars, forced all-caps eyebrow clutter, square tinted icon badges, and entrance stagger animations. On adaptive iOS, Android, and web targets, controls preserve native `44px`+ touch geometry, `16px` minimum web inputs, and zero-`gap` flex layouts.",
+    "keyCharacteristics": [
+      "Dual-polarity station-paper light (`#F7F6EC`) and tunnel-slate dark (`#080B10`) surfaces topped by an anchored dark departure header (`#14191F` / `#203048`).",
+      "Strict `tabular-nums` alignment across every clock timestamp, countdown, calorie budget, macro gram, and workout set tally.",
+      "Rationed Signal Red (`#D92B1E` / `#F04438`) reserved exclusively for the live `NOW` clock cut, open eating window, active landing badge, primary conversion action, and overrun warnings.",
+      "Crisp `2px`–`6px` architectural corners and `1px` hairline divisions instead of blurred drop shadows or pill-shaped chrome.",
+      "Mobile-first `500px` single-column rhythm (`680px` wide container, `960px` two-column breakpoint) with a docked edge-to-edge 5-tab bar in normal flex flow."
+    ],
+    "rules": [
+      {
+        "name": "The Rationed Signal Red Rule",
+        "body": "Signal Red (#D92B1E light / #F04438 dark) is strictly rationed for the live clock cut, open eating-window urgency, landing primary actions, and overrun/error states—never decorative accents or routine category badges.",
+        "section": "colors"
+      },
+      {
+        "name": "The Committed Railway Header Rule",
+        "body": "Primary countdowns and daily status live inside a dark departure rail (#14191F light / #203048 dark) set in Rail Chalk (#F4F3EE) so critical timing stays readable regardless of canvas polarity.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tabular Numerals Rule",
+        "body": "Every countdown, clock time, calorie figure, macro gram, and workout tally sets font-variant-numeric: tabular-nums so live numbers never shift horizontally.",
+        "section": "typography"
+      },
+      {
+        "name": "The Natural Sentence-Case Rule",
+        "body": "Section labels, card headers, and navigation items use natural sentence case (letter-spacing: 0.2px) rather than forced all-caps monospace headers.",
+        "section": "typography"
+      },
+      {
+        "name": "The Explicit Margin Rhythm Rule",
+        "body": "All flex rows and stacks separate children using explicit marginTop, marginRight, or marginHorizontal tokens—never gap, rowGap, or columnGap—to prevent React Native Web layout crashes.",
+        "section": "layout"
+      },
+      {
+        "name": "The Hairline Separation Rule",
+        "body": "Visual boundaries between adjacent timetable stops, matrix rows, and surfaces rely on crisp 1px / Hairline borders rather than blurred shadow halos.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Zero-Stagger Entry Rule",
+        "body": "Screens mount immediately without entrance fade delays (stagger: 0); transitions stay fast (100ms–160ms) and interactive presses respond with scale(0.97)–0.98 and 0.78 opacity, collapsing to instant state swaps under prefers-reduced-motion.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** anchor daily screens with the dark `DepartureBoard` (`#14191F` light / `#203048` dark) and `tabular-nums` numerals for immediate clock scannability.",
+      "**Do** ration Signal Red (`#D92B1E` / `#F04438`) strictly for the live `NowCutRule`, active eating-window state, landing `NOW` block/CTA, and error or overrun alerts.",
+      "**Do** preserve `44px`+ touch targets, `16px` minimum input font size on web, and explicit margin spacing (`marginTop` / `marginRight`) with zero `gap` properties.",
+      "**Do** use flat surfaces separated by `1px` hairline dividers and `2px`–`6px` architectural corners.",
+      "**Do** write all labels, section headers, and timetable rows in natural sentence case unless displaying a clock/timetable code (`NOW`, `TRAIN`, `MEAL`)."
+    ],
+    "donts": [
+      "**Don't** introduce circular Apple-Health progress rings, soft concentric gauges, or rounded `999px` pill clutter on cards and chips.",
+      "**Don't** place blurred drop shadows on resting cards or add entrance stagger delays on mount.",
+      "**Don't** wrap vector icons inside square colored background badges or use platform emoji as UI icons.",
+      "**Don't** use `gap`, `rowGap`, or `columnGap` in React Native / React Native Web stylesheets.",
+      "**Don't** use floating capsule bottom tab bars that occlude scrollable content."
+    ]
+  }
+}

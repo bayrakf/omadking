@@ -18,11 +18,11 @@ import { BreakFastGuideModal } from '@/components/BreakFastGuideModal';
 import { DailyFastingNote } from '@/components/DailyFastingNote';
 import { DayBand } from '@/components/DayBand';
 import { FastingFeelingBar } from '@/components/FastingFeelingBar';
-import { FastingHaloDial } from '@/components/FastingHaloDial';
 import { Icon, type IconName } from '@/components/icons';
 import { useLang } from '@/components/lang';
 import { MetabolicTimelineModal } from '@/components/MetabolicTimelineModal';
 import { ShareableFastCardModal } from '@/components/ShareableFastCardModal';
+import { DepartureBoard, NowCutRule } from '@/components/Timetable';
 import {
   Bar,
   Button,
@@ -56,6 +56,7 @@ import {
   dailyTargets,
   fastingStage,
   fastingState,
+  formatCountdown,
   hydrationTargetMl,
   targetForDate,
   toMinutes,
@@ -289,6 +290,15 @@ export default function DashboardScreen() {
   const hoursFasted = fast.isEating ? 0 : fast.fastingHours * (fast.progressPct / 100);
   const stage = fastingStage(hoursFasted);
 
+  const nowHHMM = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+  const timeCue = fast.isEating
+    ? lang === 'de'
+      ? `Schließt um ${fast.windowEnd}`
+      : `Closes at ${fast.windowEnd}`
+    : lang === 'de'
+    ? `Öffnet um ${fast.windowStart}`
+    : `Window opens ${fast.windowStart}`;
+
   const waterPct = Math.min(100, (hydration.ml / waterTarget) * 100);
   const STEP_GOAL = 10000;
   const stepsPct = Math.min(100, (steps / STEP_GOAL) * 100);
@@ -384,47 +394,67 @@ export default function DashboardScreen() {
         </Card>
       ) : null}
 
-      {/* Primary Fasting Instrument Card */}
-      <Card style={[s.heroCard, { backgroundColor: c.heroFill }]}>
-        <View style={s.rowBetween}>
-          <Txt variant="subheading" color={fast.isEating ? c.ember : c.text}>
-            {fast.isEating
-              ? lang === 'de'
-                ? 'Essensfenster offen'
-                : 'Eating window open'
-              : lang === 'de'
-              ? 'Fastenzeit'
-              : 'Fasting'}
-          </Txt>
-
+      {/* SBB Departure Board Header */}
+      <DepartureBoard
+        style={s.sectionGap}
+        statusTone={fast.isEating ? 'ember' : 'accent'}
+        statusLabel={
+          fast.isEating
+            ? lang === 'de'
+              ? 'Essensfenster offen'
+              : 'Window open'
+            : lang === 'de'
+            ? 'Fastenzeit'
+            : 'Fasting'
+        }
+        rightSlot={
           <Tap
             onPress={() => {
               haptic('light');
               setShowShifter(true);
             }}
             accessibilityLabel={lang === 'de' ? 'Essensfenster verschieben' : 'Shift eating window'}
-            style={[s.windowTrigger, { borderColor: isShifted ? c.ember : c.line }]}
+            style={[
+              s.windowTrigger,
+              {
+                backgroundColor: c.railTrack,
+                borderColor: isShifted ? c.ember : c.railLine,
+              },
+            ]}
           >
-            <Txt variant="data" color={isShifted ? c.ember : c.textDim}>
+            <Txt variant="clock" color={isShifted ? c.ember : c.onRail}>
               {fast.windowStart}–{fast.windowEnd}
             </Txt>
             <View style={{ marginLeft: 5 }}>
-              <Icon name="edit" size={12} color={isShifted ? c.ember : c.textFaint} />
+              <Icon name="edit" size={12} color={isShifted ? c.ember : c.onRailDim} />
             </View>
           </Tap>
-        </View>
+        }
+      >
+        <View style={s.departureSplit}>
+          <View style={s.departureClockCol}>
+            <Txt variant="hero" color={c.onRail} style={s.departureDigits}>
+              {formatCountdown(fast.remainingMs)}
+            </Txt>
+            <Txt variant="small" color={c.onRailDim} style={{ marginTop: 4 }}>
+              {timeCue}
+            </Txt>
+          </View>
 
-        <FastingHaloDial
-          remainingMs={fast.remainingMs}
-          fastingHours={fast.fastingHours}
-          progressPct={fast.progressPct}
-          isEating={fast.isEating}
-          windowStart={fast.windowStart}
-          windowEnd={fast.windowEnd}
-          hoursFasted={hoursFasted}
-          phaseName={stage.label}
-          stageSummary={t('today.fastedFor', { hours: hoursFasted.toFixed(1) })}
-        />
+          <View style={[s.departureMetaCol, { borderLeftColor: c.railLine }]}>
+            <Txt variant="data" color={c.onRail} style={{ fontSize: 14 }}>
+              {kcal} kcal · {protein}g P
+            </Txt>
+            <Txt variant="small" color={fast.isEating ? c.ember : c.plan} style={{ marginTop: 4, fontWeight: '600' }}>
+              {stage.label}
+            </Txt>
+            <Txt variant="small" color={c.onRailDim} style={{ marginTop: 2, fontSize: 11 }}>
+              {lang === 'de'
+                ? `${hoursFasted.toFixed(1)}h gefastet · ca.`
+                : `${hoursFasted.toFixed(1)}h fasted · approximate`}
+            </Txt>
+          </View>
+        </View>
 
         <DayBand
           onHero
@@ -436,7 +466,7 @@ export default function DashboardScreen() {
           isEating={fast.isEating}
         />
 
-        <Txt variant="small" color={c.textFaint} style={{ textAlign: 'center', marginTop: Space.sm }}>
+        <Txt variant="clock" color={c.onRailDim} style={{ textAlign: 'center', marginTop: Space.sm, fontSize: 12 }}>
           {windowSummary}
         </Txt>
 
@@ -464,30 +494,187 @@ export default function DashboardScreen() {
             }}
           />
 
-          <View style={s.subLinkRow}>
+          <View style={[s.subLinkRow, { borderTopColor: c.railLine }]}>
             <Tap onPress={() => router.push('/timer')} style={s.textLink} accessibilityLabel="Open timer">
-              <Icon name="clock" size={14} color={c.textDim} />
-              <Txt variant="small" color={c.textDim} style={{ marginLeft: 5, fontWeight: '500' }}>
+              <Icon name="clock" size={14} color={c.onRailDim} />
+              <Txt variant="small" color={c.onRailDim} style={{ marginLeft: 5, fontWeight: '500' }}>
                 {lang === 'de' ? 'Timer' : 'Timer'}
               </Txt>
             </Tap>
             <Tap onPress={() => setShowMetabolic(true)} style={s.textLink} accessibilityLabel="24h stages">
-              <Icon name="flame" size={14} color={c.textDim} />
-              <Txt variant="small" color={c.textDim} style={{ marginLeft: 5, fontWeight: '500' }}>
+              <Icon name="flame" size={14} color={c.onRailDim} />
+              <Txt variant="small" color={c.onRailDim} style={{ marginLeft: 5, fontWeight: '500' }}>
                 {lang === 'de' ? '24h Phasen' : 'Stages'}
               </Txt>
             </Tap>
             <Tap onPress={() => setShowShare(true)} style={s.textLink} accessibilityLabel="Share fast">
-              <Icon name="share" size={14} color={c.textDim} />
-              <Txt variant="small" color={c.textDim} style={{ marginLeft: 5, fontWeight: '500' }}>
+              <Icon name="share" size={14} color={c.onRailDim} />
+              <Txt variant="small" color={c.onRailDim} style={{ marginLeft: 5, fontWeight: '500' }}>
                 {lang === 'de' ? 'Teilen' : 'Share'}
               </Txt>
             </Tap>
           </View>
         </View>
+      </DepartureBoard>
+
+      {/* Signature Daily Timetable (`Fahrtplan`) with Signal Red live clock cut & evening workout stop */}
+      <Card style={s.sectionGap}>
+        <View style={[s.rowBetween, { marginBottom: Space.sm }]}>
+          <Txt variant="subheading" color={c.text}>
+            {t('today.agenda')}
+          </Txt>
+          {next && nextMins < 60 ? (
+            <Txt variant="data" color={nextColor} style={{ fontSize: 12 }}>
+              {nextMins <= 0
+                ? lang === 'de'
+                  ? 'Jetzt fällig'
+                  : 'Due now'
+                : lang === 'de'
+                ? `In ${Math.max(1, Math.round(nextMins))} Min.`
+                : `In ${Math.max(1, Math.round(nextMins))} min`}
+            </Txt>
+          ) : null}
+        </View>
+
+        {(() => {
+          const loggedTrain = workouts.find((w) => w.date === todayISO());
+          const trainAt = plan ? (plan.training_start_time ?? null) : profile.default_training_time;
+          type StopEntry =
+            | { key: string; kind: 'agenda'; item: AgendaItem }
+            | { key: string; kind: 'workout'; at: string; title: string; done: boolean; past: boolean };
+          const stops: StopEntry[] = items.map((it) => ({ key: it.kind, kind: 'agenda', item: it }));
+          if (trainAt) {
+            const tMin = toMinutes(trainAt);
+            const nowMin = toMinutes(nowHHMM);
+            const trainStop: StopEntry = {
+              key: 'training-stop',
+              kind: 'workout',
+              at: trainAt,
+              title: loggedTrain
+                ? `${loggedTrain.sport} · ${loggedTrain.durationMin} ${lang === 'de' ? 'Min' : 'min'}`
+                : lang === 'de'
+                ? 'Abendtraining'
+                : 'Evening training',
+              done: Boolean(loggedTrain),
+              past: nowMin >= tMin + 60,
+            };
+            const insertAt = stops.findIndex((st) => st.kind === 'agenda' && toMinutes(st.item.at) >= tMin);
+            if (insertAt === -1) stops.push(trainStop);
+            else stops.splice(insertAt, 0, trainStop);
+          }
+          const stopCutIdx = stops.findIndex((st) => (st.kind === 'agenda' ? !st.item.past : !st.past));
+
+          return (
+            <>
+              {stops.map((st, idx) => {
+                if (st.kind === 'workout') {
+                  const dim = st.past || st.done;
+                  return (
+                    <View key={st.key}>
+                      {idx === stopCutIdx ? (
+                        <NowCutRule timeHHMM={nowHHMM} label={lang === 'de' ? 'JETZT' : 'NOW'} />
+                      ) : idx > 0 ? (
+                        <Divider style={{ marginVertical: Space.xs }} />
+                      ) : null}
+                      <Tap
+                        onPress={() => router.push('/workout')}
+                        accessibilityRole="button"
+                        accessibilityLabel={`${st.title} at ${st.at}`}
+                        style={s.agendaRow}
+                      >
+                        <Txt variant="clock" color={dim ? c.textFaint : c.text} style={s.agendaTime}>
+                          {st.at}
+                        </Txt>
+                        <View style={s.markerSlot}>
+                          <Icon
+                            name={st.done ? 'check' : 'bolt'}
+                            size={15}
+                            color={st.done ? c.positive : c.accent}
+                          />
+                        </View>
+                        <Txt
+                          variant="bodyMedium"
+                          color={dim ? c.textFaint : c.text}
+                          style={[
+                            s.agendaTitle,
+                            st.done ? { textDecorationLine: 'line-through' } : null,
+                          ]}
+                        >
+                          {st.title}
+                        </Txt>
+                        <Icon name="chevronRight" size={14} color={c.textFaint} />
+                      </Tap>
+                    </View>
+                  );
+                }
+
+                const item = st.item;
+                const dim = item.past || item.done;
+                const isNext = item === next;
+                return (
+                  <View key={st.key}>
+                    {idx === stopCutIdx ? (
+                      <NowCutRule timeHHMM={nowHHMM} label={lang === 'de' ? 'JETZT' : 'NOW'} />
+                    ) : idx > 0 ? (
+                      <Divider style={{ marginVertical: Space.xs }} />
+                    ) : null}
+                    <Tap
+                      onPress={item.actionable && !item.done ? () => doAgendaAction(item.kind) : undefined}
+                      disabled={!item.actionable || item.done}
+                      accessibilityRole={item.actionable ? 'button' : 'text'}
+                      accessibilityLabel={`${item.title} at ${item.at}`}
+                      style={s.agendaRow}
+                    >
+                      <Txt variant="clock" color={dim ? c.textFaint : c.text} style={s.agendaTime}>
+                        {item.at}
+                      </Txt>
+                      <View style={s.markerSlot}>
+                        {isNext && !item.done ? (
+                          <View style={[s.agendaNextSquare, { backgroundColor: nextColor }]} />
+                        ) : (
+                          <Icon
+                            name={item.done ? 'check' : AGENDA_ICONS[item.kind]}
+                            size={15}
+                            color={
+                              item.done
+                                ? c.positive
+                                : dim
+                                ? c.textFaint
+                                : c.textDim
+                            }
+                          />
+                        )}
+                      </View>
+                      <Txt
+                        variant="bodyMedium"
+                        color={dim ? c.textFaint : c.text}
+                        style={[
+                          s.agendaTitle,
+                          item.done ? { textDecorationLine: 'line-through' } : null,
+                        ]}
+                      >
+                        {item.title}
+                      </Txt>
+                      {item.actionable && !item.done ? (
+                        <View style={[s.tickBtn, { backgroundColor: c.accentWash, borderColor: c.accent }]}>
+                          <Txt variant="small" color={c.accent} style={{ fontWeight: '600' }}>
+                            {t('today.tick')}
+                          </Txt>
+                        </View>
+                      ) : null}
+                    </Tap>
+                  </View>
+                );
+              })}
+              {stopCutIdx === -1 ? (
+                <NowCutRule timeHHMM={nowHHMM} label={lang === 'de' ? 'JETZT' : 'NOW'} />
+              ) : null}
+            </>
+          );
+        })()}
       </Card>
 
-      {/* Grouped Vitals Section (Apple Health list style — no split bento boxes) */}
+      {/* Grouped Vitals Section */}
       <Card style={s.sectionGap}>
         {/* Hydration Row */}
         <View>
@@ -653,77 +840,6 @@ export default function DashboardScreen() {
           </Tap>
         );
       })()}
-
-      {/* Today's Agenda */}
-      <Card style={s.sectionGap}>
-        <View style={[s.rowBetween, { marginBottom: Space.sm }]}>
-          <Txt variant="subheading" color={c.text}>
-            {t('today.agenda')}
-          </Txt>
-          {next && nextMins < 60 ? (
-            <Txt variant="small" color={nextColor} style={{ fontWeight: '600' }}>
-              {nextMins <= 0
-                ? lang === 'de'
-                  ? 'Jetzt fällig'
-                  : 'Due now'
-                : lang === 'de'
-                ? `In ${Math.max(1, Math.round(nextMins))} Min.`
-                : `In ${Math.max(1, Math.round(nextMins))} min`}
-            </Txt>
-          ) : null}
-        </View>
-
-        {items.map((item, idx) => {
-          const dim = item.past || item.done;
-          const isNext = item === next;
-          return (
-            <View key={item.kind}>
-              {idx > 0 ? <Divider style={{ marginVertical: Space.sm }} /> : null}
-              <Tap
-                onPress={item.actionable && !item.done ? () => doAgendaAction(item.kind) : undefined}
-                disabled={!item.actionable || item.done}
-                accessibilityRole={item.actionable ? 'button' : 'text'}
-                accessibilityLabel={`${item.title} at ${item.at}`}
-                style={s.agendaRow}
-              >
-                <Txt variant="data" color={dim ? c.textFaint : c.textDim} style={s.agendaTime}>
-                  {item.at}
-                </Txt>
-                <Icon
-                  name={item.done ? 'check' : AGENDA_ICONS[item.kind]}
-                  size={15}
-                  color={
-                    item.done
-                      ? c.positive
-                      : dim
-                      ? c.textFaint
-                      : isNext
-                      ? nextColor
-                      : c.textDim
-                  }
-                />
-                <Txt
-                  variant="bodyMedium"
-                  color={dim ? c.textFaint : c.text}
-                  style={[
-                    s.agendaTitle,
-                    item.done ? { textDecorationLine: 'line-through' } : null,
-                  ]}
-                >
-                  {item.title}
-                </Txt>
-                {item.actionable && !item.done ? (
-                  <View style={[s.tickBtn, { backgroundColor: c.accentWash }]}>
-                    <Txt variant="small" color={c.accent} style={{ fontWeight: '600' }}>
-                      {t('today.tick')}
-                    </Txt>
-                  </View>
-                ) : null}
-              </Tap>
-            </View>
-          );
-        })}
-      </Card>
 
       {/* Scale Jump Notice */}
       {jump ? (
@@ -979,46 +1095,62 @@ const s = StyleSheet.create({
   headerAction: {
     flexDirection: 'row',
     alignItems: 'center',
-    minHeight: 40,
+    minHeight: 44,
     paddingHorizontal: Space.xs,
     marginRight: Space.xs,
   },
   iconTouch: {
-    width: 40,
-    height: 40,
+    width: 44,
+    height: 44,
     alignItems: 'center',
     justifyContent: 'center',
   },
   sectionGap: { marginBottom: Space.md },
   rowBetween: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   rowCenter: { flexDirection: 'row', alignItems: 'center' },
-  heroCard: {
-    borderRadius: Radius.xl,
-    padding: Space.base,
-    marginBottom: Space.md,
+  departureSplit: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  departureClockCol: {
+    flex: 1,
+    paddingRight: Space.md,
+  },
+  departureDigits: {
+    fontSize: 38,
+    lineHeight: 42,
+  },
+  departureMetaCol: {
+    borderLeftWidth: 1,
+    paddingLeft: Space.md,
+    justifyContent: 'center',
   },
   windowTrigger: {
     flexDirection: 'row',
     alignItems: 'center',
     paddingHorizontal: Space.sm,
-    paddingVertical: 6,
+    paddingVertical: 5,
     borderRadius: Radius.sm,
-    borderWidth: Hairline,
+    borderWidth: 1,
   },
   subLinkRow: {
     flexDirection: 'row',
     justifyContent: 'space-around',
     marginTop: Space.md,
+    paddingTop: Space.xs,
+    borderTopWidth: 1,
   },
   textLink: {
     flexDirection: 'row',
     alignItems: 'center',
-    minHeight: 40,
+    minHeight: 44,
     paddingHorizontal: Space.sm,
   },
   inlineToggle: {
     paddingHorizontal: 10,
-    paddingVertical: 5,
+    paddingVertical: 8,
+    minHeight: 36,
+    justifyContent: 'center',
     borderRadius: Radius.sm,
   },
   waterButtons: {
@@ -1027,13 +1159,13 @@ const s = StyleSheet.create({
   },
   compactBtn: {
     flex: 1,
-    minHeight: 42,
+    minHeight: 44,
     borderRadius: Radius.md,
     alignItems: 'center',
     justifyContent: 'center',
   },
   stepsBtn: {
-    minHeight: 42,
+    minHeight: 44,
     paddingHorizontal: Space.base,
     borderRadius: Radius.md,
     alignItems: 'center',
@@ -1042,20 +1174,34 @@ const s = StyleSheet.create({
   agendaRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    minHeight: 36,
+    minHeight: 44,
   },
   agendaTime: {
     width: 48,
-    marginRight: Space.sm,
+    marginRight: Space.xs,
+  },
+  markerSlot: {
+    width: 20,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginRight: Space.xs,
+  },
+  agendaNextSquare: {
+    width: 8,
+    height: 8,
+    borderRadius: Radius.xs,
   },
   agendaTitle: {
     flex: 1,
-    marginLeft: Space.sm,
+    marginLeft: Space.xs,
   },
   tickBtn: {
     paddingHorizontal: Space.md,
-    paddingVertical: 6,
+    paddingVertical: 8,
+    minHeight: 36,
+    justifyContent: 'center',
     borderRadius: Radius.sm,
+    borderWidth: 1,
     marginLeft: Space.sm,
   },
   intakeGrid: {

@@ -3,8 +3,9 @@ import { View, StyleSheet, ScrollView, TextInput } from 'react-native';
 import { useRouter, useFocusEffect } from 'expo-router';
 import { Space, Radius } from '@/constants/theme';
 import {
-  Screen, Card, Txt, Eyebrow, Button, SegmentedControl, Tap, PageHeader, Notice, useTheme, washOf,
+  Screen, Card, Txt, Button, SegmentedControl, Tap, PageHeader, Notice, useTheme, washOf,
 } from '@/components/ui';
+import { DepartureBoard } from '@/components/Timetable';
 import { Icon } from '@/components/icons';
 import { useLang } from '@/components/lang';
 import {
@@ -128,9 +129,59 @@ export default function WorkoutScreen() {
     <Screen wide>
       <PageHeader
         back
+        onBack={() => (router.canGoBack() ? router.back() : router.replace('/(tabs)'))}
         title={t('workout.title')}
         subtitle={t('workout.sub')}
       />
+
+      {(() => {
+        const loggedTodayEntry = workoutLog.find((w) => w.date === todayISO());
+        const levelLabel =
+          level === 'beginner'
+            ? lang === 'de' ? 'Einsteiger' : 'Beginner'
+            : level === 'advanced'
+            ? lang === 'de' ? 'Profi' : 'Advanced'
+            : lang === 'de' ? 'Fortgeschritten' : 'Intermediate';
+        return (
+          <DepartureBoard
+            style={{ marginBottom: Space.base }}
+            statusLabel={
+              loggedTodayEntry
+                ? lang === 'de' ? 'Heutiges Training erfasst' : 'Session logged today'
+                : lang === 'de' ? 'Trainingsblock bereit' : 'Training block ready'
+            }
+            statusTone={loggedTodayEntry ? 'plan' : 'accent'}
+            rightSlot={
+              <Txt variant="clock" color={c.onRailDim}>
+                {profile.default_training_time}
+              </Txt>
+            }
+          >
+            <View style={s.rowBetween}>
+              <View style={{ flex: 1, paddingRight: Space.md }}>
+                <Txt variant="title" color={c.onRail}>
+                  {loggedTodayEntry ? loggedTodayEntry.sport : levelLabel}
+                </Txt>
+                <Txt variant="small" color={c.onRailDim} style={{ marginTop: 2 }}>
+                  {loggedTodayEntry
+                    ? `${loggedTodayEntry.durationMin} Min · ${loggedTodayEntry.intensity}`
+                    : lang === 'de'
+                    ? `${filtered.length} Programme verfügbar`
+                    : `${filtered.length} programs ready`}
+                </Txt>
+              </View>
+              <View style={{ borderLeftWidth: 1, borderLeftColor: c.railLine, paddingLeft: Space.md, alignItems: 'flex-end' }}>
+                <Txt variant="clock" color={c.onRail} style={{ fontSize: 16 }}>
+                  {loggedTodayEntry ? `+${Math.round(loggedTodayEntry.durationMin * 6)} kcal` : `~240–480 kcal`}
+                </Txt>
+                <Txt variant="small" color={c.onRailDim} style={{ marginTop: 2, fontSize: 11 }}>
+                  {lang === 'de' ? 'Fließt in Ziel ein' : 'Feeds OMAD target'}
+                </Txt>
+              </View>
+            </View>
+          </DepartureBoard>
+        );
+      })()}
 
       {advisory ? (
         <View style={{ marginBottom: Space.base }}>
@@ -140,9 +191,9 @@ export default function WorkoutScreen() {
 
       {/* Level Switcher for Calisthenics Progression */}
       <View style={{ marginBottom: Space.md }}>
-        <Eyebrow color={c.textDim} style={{ marginBottom: Space.xs }}>
+        <Txt variant="small" color={c.textDim} style={{ marginBottom: Space.xs, fontWeight: '600' }}>
           {lang === 'de' ? 'Calisthenics & Kraft-Level' : 'Calisthenics & strength level'}
-        </Eyebrow>
+        </Txt>
         <SegmentedControl
           selected={level}
           onSelect={(v) => setLevel(v as FitnessLevel)}
@@ -204,7 +255,7 @@ export default function WorkoutScreen() {
             style={[
               s.card,
               {
-                borderColor: isExpanded ? c[w.hue] : c.line,
+                borderColor: isExpanded ? c.accent : c.line,
                 backgroundColor: c.surface,
               },
             ]}
@@ -228,8 +279,8 @@ export default function WorkoutScreen() {
                     </View>
                   ) : null}
                 </View>
-                <Txt variant="small" color={c.textDim} style={{ marginTop: 2 }}>
-                  {w.durationMin} Min · ~{w.estBurnKcal} kcal · {w.category === 'calisthenics' ? (lang === 'de' ? 'Eigengewicht' : 'Bodyweight') : w.sport}
+                <Txt variant="clock" color={c.textDim} style={{ marginTop: 2, fontSize: 12 }}>
+                  {w.durationMin} {lang === 'de' ? 'Min' : 'min'} · ~{w.estBurnKcal} kcal · {w.category === 'calisthenics' ? (lang === 'de' ? 'Eigengewicht' : 'Bodyweight') : w.sport}
                 </Txt>
               </View>
               <View style={{ marginLeft: Space.sm, transform: [{ rotate: isExpanded ? '90deg' : '0deg' }] }}>
@@ -239,30 +290,38 @@ export default function WorkoutScreen() {
 
             {isExpanded && (
               <View style={[s.expandedBody, { borderTopColor: c.line }]}>
-                <View style={[s.fastingBox, { backgroundColor: washOf(c[w.hue]), borderColor: c.line }]}>
-                  <Eyebrow color={c[w.hue]}>{t('workout.fastingNote')}</Eyebrow>
-                  <Txt variant="small" color={c.text} style={{ marginTop: 4, lineHeight: 19 }}>
+                <View style={[s.fastingNoteRow, { borderBottomColor: c.line }]}>
+                  <Txt variant="small" color={c.accent} style={{ fontWeight: '600' }}>
+                    {t('workout.fastingNote')}
+                  </Txt>
+                  <Txt variant="small" color={c.textDim} style={{ marginTop: 2, lineHeight: 19 }}>
                     {w.fastingNote[lang]}
                   </Txt>
                 </View>
 
-                <Eyebrow color={c.textDim} style={{ marginTop: Space.base, marginBottom: Space.sm }}>
+                <Txt variant="subheading" color={c.text} style={{ marginTop: Space.base, marginBottom: Space.sm }}>
                   {t('workout.exercises')} ({specs.length})
-                </Eyebrow>
+                </Txt>
 
-                {specs.map((ex) => {
+                {specs.map((ex, exIdx) => {
                   const sets = getDraft(w.id, ex.id, ex.targetSets, ex.targetRepsMin);
                   const prev = lastExercisePerformance(ex.id, workoutLog);
                   const ready = isProgressionReady(ex, prev);
                   const unitSuffix = ex.unit === 'sec' ? 's' : '';
 
                   return (
-                    <View key={ex.id} style={[s.exerciseCard, { backgroundColor: c.well, borderColor: c.line }]}>
+                    <View
+                      key={ex.id}
+                      style={[
+                        s.exerciseRow,
+                        exIdx > 0 ? { borderTopWidth: 1, borderTopColor: c.line } : null,
+                      ]}
+                    >
                       <View style={s.rowBetween}>
                         <Txt variant="bodyMedium" style={{ fontWeight: '600', flex: 1 }}>
                           {ex.name[lang]}
                         </Txt>
-                        <Txt variant="small" color={c.textDim}>
+                        <Txt variant="clock" color={c.textDim} style={{ fontSize: 12 }}>
                           {ex.targetSets} × {ex.targetRepsMin}–{ex.targetRepsMax}{unitSuffix}
                         </Txt>
                       </View>
@@ -286,18 +345,24 @@ export default function WorkoutScreen() {
                         </View>
                       ) : null}
 
-                      {/* Per-Set Rep Tracker */}
-                      <View style={s.setsGrid}>
+                      {/* Per-Set Rep Tracker — flat hairline railway rows without nested boxes */}
+                      <View style={s.setsList}>
                         {sets.map((st, sIdx) => (
-                          <View key={sIdx} style={[s.setBox, { backgroundColor: c.surface, borderColor: c.line }]}>
-                            <Txt variant="small" color={c.textFaint} style={{ fontSize: 11 }}>
+                          <View
+                            key={sIdx}
+                            style={[
+                              s.setRow,
+                              { borderTopColor: c.line },
+                            ]}
+                          >
+                            <Txt variant="small" color={c.textDim} style={{ fontWeight: '600' }}>
                               {lang === 'de' ? `Satz ${sIdx + 1}` : `Set ${sIdx + 1}`}
                             </Txt>
-                            <View style={s.stepperRow}>
+                            <View style={[s.stepperRow, { borderColor: c.lineStrong }]}>
                               <Tap
                                 onPress={() => updateSetReps(w.id, ex.id, ex.targetSets, ex.targetRepsMin, sIdx, st.reps - 1)}
                                 accessibilityLabel={`Decrease set ${sIdx + 1}`}
-                                style={[s.stepBtn, { borderColor: c.line }]}
+                                style={[s.stepBtn, { borderRightWidth: 1, borderRightColor: c.line }]}
                               >
                                 <Txt variant="bodyMedium" color={c.text}>-</Txt>
                               </Tap>
@@ -315,7 +380,7 @@ export default function WorkoutScreen() {
                               <Tap
                                 onPress={() => updateSetReps(w.id, ex.id, ex.targetSets, ex.targetRepsMin, sIdx, st.reps + 1)}
                                 accessibilityLabel={`Increase set ${sIdx + 1}`}
-                                style={[s.stepBtn, { borderColor: c.line }]}
+                                style={[s.stepBtn, { borderLeftWidth: 1, borderLeftColor: c.line }]}
                               >
                                 <Txt variant="bodyMedium" color={c.text}>+</Txt>
                               </Tap>
@@ -357,10 +422,10 @@ export default function WorkoutScreen() {
 const s = StyleSheet.create({
   catChip: {
     paddingHorizontal: 14,
-    paddingVertical: 9,
-    borderRadius: Radius.pill,
+    paddingVertical: 10,
+    borderRadius: Radius.md,
     borderWidth: 1,
-    minHeight: 38,
+    minHeight: 44,
     justifyContent: 'center',
   },
   card: {
@@ -381,57 +446,48 @@ const s = StyleSheet.create({
     paddingTop: Space.base,
     borderTopWidth: 1,
   },
-  fastingBox: {
-    padding: Space.md,
-    borderRadius: Radius.md,
-    borderWidth: 1,
+  fastingNoteRow: {
+    paddingBottom: Space.md,
+    borderBottomWidth: 1,
   },
-  exerciseCard: {
-    padding: Space.md,
-    borderRadius: Radius.md,
-    borderWidth: 1,
-    marginBottom: Space.sm,
+  exerciseRow: {
+    paddingVertical: Space.md,
   },
   badgePill: {
     paddingHorizontal: 8,
-    paddingVertical: 2,
-    borderRadius: Radius.pill,
-    borderWidth: 1,
-  },
-  setsGrid: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    marginTop: Space.sm,
-  },
-  setBox: {
+    paddingVertical: 3,
     borderRadius: Radius.sm,
     borderWidth: 1,
-    paddingHorizontal: Space.xs,
-    paddingVertical: 6,
-    marginRight: Space.xs,
-    marginBottom: Space.xs,
+  },
+  setsList: {
+    marginTop: Space.sm,
+  },
+  setRow: {
+    flexDirection: 'row',
     alignItems: 'center',
-    minWidth: 94,
+    justifyContent: 'space-between',
+    borderTopWidth: 1,
+    paddingVertical: 4,
   },
   stepperRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    marginTop: 4,
+    borderWidth: 1,
+    borderRadius: Radius.sm,
   },
   stepBtn: {
-    width: 30,
-    height: 30,
-    borderRadius: Radius.sm,
-    borderWidth: 1,
+    width: 44,
+    height: 44,
     alignItems: 'center',
     justifyContent: 'center',
   },
   repInput: {
-    width: 36,
+    width: 40,
     textAlign: 'center',
     fontSize: 16,
     fontWeight: '700',
-    paddingVertical: 2,
+    fontVariant: ['tabular-nums'],
+    paddingVertical: 4,
   },
   actionRow: {
     marginTop: Space.sm,

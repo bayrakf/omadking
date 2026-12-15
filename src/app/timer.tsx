@@ -1,9 +1,9 @@
 import { useEffect, useState, useCallback } from 'react';
-import { View, StyleSheet, TouchableOpacity, Dimensions, Modal } from 'react-native';
+import { View, StyleSheet, TouchableOpacity, Modal } from 'react-native';
 import { useRouter } from 'expo-router';
-import Svg, { Circle, Defs, LinearGradient, Stop } from 'react-native-svg';
-import { Space, Radius, Type } from '@/constants/theme';
+import { Space, Radius } from '@/constants/theme';
 import { Screen, Txt, Eyebrow, Enter, Button, useTheme, PageHeader, washOf } from '@/components/ui';
+import { DepartureBoard } from '@/components/Timetable';
 import { Icon } from '@/components/icons';
 import { useLang } from '@/components/lang';
 import {
@@ -18,12 +18,6 @@ import { MetabolicTimelineModal } from '@/components/MetabolicTimelineModal';
 import { BreakFastGuideModal } from '@/components/BreakFastGuideModal';
 import { todayISO } from '@/lib/dates';
 import { haptic } from '@/lib/haptic';
-
-const { width } = Dimensions.get('window');
-const DIAL_SIZE = Math.min(width - 48, 300);
-const STROKE_WIDTH = 14;
-const RADIUS = (DIAL_SIZE - STROKE_WIDTH) / 2;
-const CIRCUMFERENCE = 2 * Math.PI * RADIUS;
 
 export default function TimerScreen() {
   const c = useTheme();
@@ -69,7 +63,6 @@ export default function TimerScreen() {
 
   const hoursFasted = fast.isEating ? 0 : fast.fastingHours * (fast.progressPct / 100);
   const stage = fastingStage(hoursFasted);
-  const strokeDashoffset = CIRCUMFERENCE - (CIRCUMFERENCE * Math.min(100, fast.progressPct)) / 100;
 
   const addWater = async (ml: number) => {
     haptic('light');
@@ -104,95 +97,65 @@ export default function TimerScreen() {
       <Enter index={0}>
         <PageHeader
           back
-          eyebrow="Live Fasten-Tracker"
+          subtitle="Live Fasten-Tracker"
           title={fast.isEating ? t('today.windowOpen') : t('today.fasting')}
           tone={fast.isEating ? 'ember' : 'accent'}
         />
       </Enter>
 
-      {/* Hero Timer Dial */}
-      <Enter index={1} style={{ alignItems: 'center', marginVertical: Space.lg }}>
-        <View style={[s.dialWrap, { width: DIAL_SIZE, height: DIAL_SIZE }]}>
-          <Svg width={DIAL_SIZE} height={DIAL_SIZE}>
-            <Defs>
-              <LinearGradient id="dialGrad" x1="0" y1="0" x2="1" y2="1">
-                <Stop offset="0" stopColor={fast.isEating ? c.ember : c.hydro} />
-                <Stop offset="1" stopColor={phaseColor} />
-              </LinearGradient>
-            </Defs>
-
-            {/* Background Track */}
-            <Circle
-              cx={DIAL_SIZE / 2}
-              cy={DIAL_SIZE / 2}
-              r={RADIUS}
-              stroke={c.dialTrack}
-              strokeWidth={STROKE_WIDTH}
-              fill="transparent"
-            />
-
-            {/* Progress Arc */}
-            <Circle
-              cx={DIAL_SIZE / 2}
-              cy={DIAL_SIZE / 2}
-              r={RADIUS}
-              stroke="url(#dialGrad)"
-              strokeWidth={STROKE_WIDTH}
-              strokeDasharray={`${CIRCUMFERENCE} ${CIRCUMFERENCE}`}
-              strokeDashoffset={strokeDashoffset}
-              strokeLinecap="round"
-              fill="transparent"
-              transform={`rotate(-90 ${DIAL_SIZE / 2} ${DIAL_SIZE / 2})`}
-            />
-          </Svg>
-
-          {/* Center Content */}
-          <View style={s.centerContent}>
-            <View
-              style={[
-                s.statusBadge,
-                { backgroundColor: fast.isEating ? c.emberWash : c.hydroWash },
-              ]}
-            >
-              <Icon
-                name={fast.isEating ? 'plate' : 'flame'}
-                size={14}
-                color={fast.isEating ? c.ember : c.hydro}
-              />
-              <Txt
-                variant="eyebrow"
-                color={fast.isEating ? c.ember : c.hydro}
-                style={{ marginLeft: 4, fontSize: 11, fontWeight: '700' }}
-              >
-                {fast.isEating ? 'Essensfenster' : 'Fasten läuft'}
+      {/* SBB Live Departure Timer */}
+      <Enter index={1} style={{ marginBottom: Space.base }}>
+        <DepartureBoard
+          statusTone={fast.isEating ? 'ember' : 'accent'}
+          statusLabel={fast.isEating ? 'Essensfenster' : 'Fasten läuft'}
+          rightSlot={
+            <Txt variant="clock" color={c.onRailDim}>
+              {Math.round(fast.progressPct)}%
+            </Txt>
+          }
+        >
+          <View style={s.departureTopRow}>
+            <View style={{ flex: 1 }}>
+              <Txt variant="hero" color={c.onRail} style={s.countdownNum}>
+                {formatCountdown(fast.remainingMs)}
+              </Txt>
+              <Txt variant="small" color={c.onRailDim} style={{ marginTop: 4 }}>
+                {fast.isEating ? `Schließt um ${fast.windowEnd}` : `Essensfenster ab ${fast.windowStart}`}
               </Txt>
             </View>
-
-            <Txt variant="hero" style={[Type.hero, s.countdownNum, { color: c.text }]}>
-              {formatCountdown(fast.remainingMs)}
-            </Txt>
-
-            <Txt variant="small" color={c.textDim} style={{ marginTop: 2 }}>
-              {fast.isEating ? `Schließt um ${fast.windowEnd}` : `Essensfenster ab ${fast.windowStart}`}
-            </Txt>
-
-            <Txt variant="data" color={phaseColor} style={{ fontSize: 12, fontWeight: '700', marginTop: 6 }}>
-              {Math.round(fast.progressPct)}% abgeschlossen
-            </Txt>
+            <View style={[s.hoursBadge, { borderLeftColor: c.railLine }]}>
+              <Txt variant="clock" color={c.onRail} style={{ fontSize: 16 }}>
+                {hoursFasted.toFixed(1)}h
+              </Txt>
+              <Txt variant="small" color={c.onRailDim} style={{ fontSize: 11 }}>
+                {stage.label}
+              </Txt>
+            </View>
           </View>
-        </View>
 
-        {/* Quick Shift Button */}
-        <TouchableOpacity
-          onPress={() => setShowShifter(true)}
-          activeOpacity={0.7}
-          style={[s.shiftBtn, { backgroundColor: c.well, borderColor: c.line }]}
-        >
-          <Icon name="clock" size={13} color={c.accent} />
-          <Txt variant="eyebrow" color={c.accent} style={{ marginLeft: 6, fontSize: 12, fontWeight: '700' }}>
-            {lang === 'de' ? 'Fenster heute verschieben' : 'Shift today’s window'}
-          </Txt>
-        </TouchableOpacity>
+          <View style={[s.railBarTrack, { backgroundColor: c.railTrack, borderColor: c.railLine }]}>
+            <View
+              style={[
+                s.railBarFill,
+                {
+                  width: `${Math.max(2, Math.min(100, fast.progressPct))}%`,
+                  backgroundColor: fast.isEating ? c.ember : phaseColor,
+                },
+              ]}
+            />
+          </View>
+
+          <TouchableOpacity
+            onPress={() => setShowShifter(true)}
+            activeOpacity={0.7}
+            style={[s.shiftBtn, { backgroundColor: c.railTrack, borderColor: c.railLine }]}
+          >
+            <Icon name="clock" size={14} color={c.onRail} />
+            <Txt variant="small" color={c.onRail} style={{ marginLeft: 6, fontWeight: '600' }}>
+              {lang === 'de' ? 'Fenster heute verschieben' : 'Shift today’s window'}
+            </Txt>
+          </TouchableOpacity>
+        </DepartureBoard>
       </Enter>
 
       {/* Biological Phase Details Card */}
@@ -359,37 +322,37 @@ export default function TimerScreen() {
 }
 
 const s = StyleSheet.create({
-  dialWrap: {
-    position: 'relative',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  centerContent: {
-    position: 'absolute',
-    alignItems: 'center',
-    justifyContent: 'center',
-    width: DIAL_SIZE - 40,
-  },
-  statusBadge: {
+  departureTopRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    paddingHorizontal: 10,
-    paddingVertical: 3,
-    borderRadius: Radius.pill,
-    marginBottom: Space.xs,
+  },
+  hoursBadge: {
+    borderLeftWidth: 1,
+    paddingLeft: Space.md,
+    alignItems: 'flex-end',
+  },
+  railBarTrack: {
+    height: 8,
+    borderRadius: Radius.xs,
+    borderWidth: 1,
+    overflow: 'hidden',
+    marginTop: Space.md,
+  },
+  railBarFill: {
+    height: '100%',
   },
   countdownNum: {
-    fontSize: 36,
-    lineHeight: 40,
-    fontWeight: '800',
+    fontSize: 38,
+    lineHeight: 42,
     letterSpacing: -1,
   },
   shiftBtn: {
     flexDirection: 'row',
     alignItems: 'center',
+    justifyContent: 'center',
+    minHeight: 40,
     paddingHorizontal: 14,
-    paddingVertical: 7,
-    borderRadius: Radius.pill,
+    borderRadius: Radius.md,
     borderWidth: 1,
     marginTop: Space.md,
   },
@@ -425,8 +388,8 @@ const s = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    height: 36,
-    borderRadius: Radius.pill,
+    minHeight: 42,
+    borderRadius: Radius.md,
     borderWidth: 1,
     marginRight: Space.xs,
   },

@@ -93,7 +93,7 @@ export function DayBand({
           style={[
             styles.track,
             onHero
-              ? { backgroundColor: c.heroTrack, borderColor: 'transparent' }
+              ? { backgroundColor: c.railTrack, borderColor: c.railLine }
               : { backgroundColor: c.well, borderColor: c.line },
           ]}
         >
@@ -105,7 +105,7 @@ export function DayBand({
                 {
                   left: `${s.from * 100}%`,
                   width: `${(s.to - s.from) * 100}%`,
-                  backgroundColor: isEating ? c.ember : onHero ? c.ember : c.accent,
+                  backgroundColor: isEating ? c.ember : onHero ? c.accent : c.accent,
                 },
               ]}
             />
@@ -121,7 +121,7 @@ export function DayBand({
                   backgroundColor: m.done
                     ? c.positive
                     : onHero
-                      ? m.past ? c.textFaint : c.onHero
+                      ? m.past ? c.onRailDim : c.onRail
                       : m.past ? c.textFaint : c.text,
                 },
               ]}
@@ -136,8 +136,8 @@ export function DayBand({
           ]}
           pointerEvents="none"
         >
-          <View style={[styles.nowHead, { borderTopColor: isEating ? c.ember : onHero ? c.hydro : c.accent }]} />
-          <View style={[styles.nowStem, { backgroundColor: isEating ? c.ember : onHero ? c.hydro : c.accent }]} />
+          <View style={[styles.nowHead, { borderTopColor: onHero || isEating ? c.ember : c.accent }]} />
+          <View style={[styles.nowStem, { backgroundColor: onHero || isEating ? c.ember : c.accent }]} />
         </Animated.View>
       </View>
 
@@ -146,9 +146,13 @@ export function DayBand({
           <Text
             key={h}
             style={[
-              Type.eyebrow,
+              Type.clock,
               styles.tick,
-              { color: onHero ? c.onHero : c.textFaint, opacity: onHero ? 0.75 : 1, left: `${(h / 24) * 100}%` },
+              {
+                color: onHero ? c.onRailDim : c.textFaint,
+                fontSize: 11,
+                left: `${(h / 24) * 100}%`,
+              },
             ]}
           >
             {String(h).padStart(2, '0')}
